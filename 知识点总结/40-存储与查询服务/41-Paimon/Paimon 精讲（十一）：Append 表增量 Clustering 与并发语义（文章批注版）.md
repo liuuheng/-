@@ -21,7 +21,7 @@ tags: [Paimon, Paimon-精讲, Append, Clustering, Compaction]
 
 增量 Clustering 重写选中的物理文件来改善布局，预期不改变表的逻辑行。理解并发时，要分别检查物理文件增删、Snapshot提交类型和下游行级变更；原文把这三层混在一起，2.4与3.4的勘误会影响后续使用判断。20TB/天换算与配置修订分别见5.1和4.1。
 
-[[知识点总结/40-存储与查询服务/41-Paimon/00-Paimon导航|返回Paimon导航]] · [[知识点总结/99-images/paimon-incremental-clustering-20261108/来源与覆盖核对|来源副本与覆盖核对]]
+[[知识点总结/40-存储与查询服务/41-Paimon/00-Paimon导航|返回Paimon导航]]
 
 ## 引言
 

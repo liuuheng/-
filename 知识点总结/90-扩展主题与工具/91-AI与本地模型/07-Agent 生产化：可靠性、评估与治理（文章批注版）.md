@@ -17,7 +17,7 @@ cssclasses:
 > [!info]- 阅读说明与资料
 > 整理说明：下面保留原文技术正文及其顺序、公式、字段、主题封面和参考链接，按要求移除原文中的优惠券广告。“批注”解释机制与例子，“核对说明”标出需要修正或尚未核实的地方；两者均为新增内容，原文中的数字和结论不直接改写。原文四组 TABLE 在网页上由文本块排版，提取后的列信息按原顺序保留，网页视觉排版可回查附件 `debug.html`。新增示例未执行。
 >
-> [[知识点总结/90-扩展主题与工具/91-AI与本地模型/00-AI学习导航|AI 学习导航]] · [[知识点总结/99-images/agent-production-20261112/article|无批注原文（已去广告）]] · [[知识点总结/99-images/agent-production-20261112/来源与覆盖核对|原文保留核对]] · [[知识点总结/99-images/agent-production-20261112/research-verification|论文核查]] · [[知识点总结/99-images/agent-production-20261112/governance-verification|调查与安全来源核查]]
+> [[知识点总结/90-扩展主题与工具/91-AI与本地模型/00-AI学习导航|AI 学习导航]] · [[知识点总结/99-images/agent-production-20261112/article|无批注原文（已去广告）]] · [[知识点总结/99-images/agent-production-20261112/research-verification|论文核查]] · [[知识点总结/99-images/agent-production-20261112/governance-verification|调查与安全来源核查]]
 <!-- codex-annotation-end: reading-guide -->
 
 > [!info]- 原文来源
