@@ -1,0 +1,107 @@
+【代码块 01】
+--配置dqc
+create table if not exists dqc_0_x(
+  rule_name     string comment '规则名'
+ ,result        double comment '结果值'
+ ,is_blocked    boolean comment '是否强规则/是否阻塞'
+)
+PARTITIONED BY (ds string)
+LIFECYCLE 3650;
+
+【代码块 02】
+    select '表需不为空' as rule_name
+          ,count(1) as result
+          ,true as is_blocked
+      from X
+     where ds='${bdp.system.bizdate}'
+    having count(1)=0
+
+【代码块 03】
+    select '表需为空' as rule_name
+          ,count(1) as result
+          ,true as is_blocked
+      from X
+     where ds='${bdp.system.bizdate}'
+    having count(1)>0
+
+【代码块 04】
+    select '需x天波动值位于[y,z]区间内' as rule_name
+          ,case when last_line_num=0 then 0 else (cur_line_num-last_line_num)/last_line_num as result
+          ,true as is_blocked
+      from (
+            select count(case when ds='${bdp.system.bizdate}' then 1 end) as cur_line_num
+                  ,count(case when ds='${lastXdate}' then 1 end) as last_line_num
+              from X
+             where ds in ('${bdp.system.bizdate}','${lastXdate}')
+            ) t 
+     where (   last_line_num=0
+            or (cur_line_num-last_line_num)/last_line_num < y
+            or (cur_line_num-last_line_num)/last_line_num > z
+            )
+
+【代码块 05】
+    select 'xxx,yyy,zzz需组合唯一' as rule_name
+          ,count(1)-count(distinct xxx,yyy,zzz) as result
+          ,true as is_blocked
+      from X
+     where ds='${bdp.system.bizdate}'
+    having count(1)-count(distinct xxx,yyy,zzz)>0
+
+【代码块 06】
+with tmp1 as (
+    select count(1) as line_num
+          ,count(distinct xxx) as xxx_line_num
+          ,count(distinct yyy) as yyy_line_num
+          ,count(distinct zzz) as zzz_line_num
+      from X
+     where ds='${bdp.system.bizdate}'
+)
+    select 'xxx需唯一' as rule_name,line_num-xxx_line_num as result,true as is_blocked from tmp1 where line_num-xxx_line_num>0
+ union all
+    select 'yyy需唯一' as rule_name,line_num-yyy_line_num as result,true as is_blocked from tmp1 where line_num-yyy_line_num>0
+ union all
+    select 'zzz需唯一' as rule_name,line_num-zzz_line_num as result,true as is_blocked from tmp1 where line_num-zzz_line_num>0
+
+【代码块 07】
+set spark.sql.crossJoin.enabled=true;
+
+with tmp_cur as (
+    select count(1) as line_num 
+          ,count(distinct pic_id) as pic_id_num
+      from kdw_ods.ods_renderpic_renderpic_s_d
+     where ds='${bdp.system.bizdate}'
+),
+tmp_last as (
+    select count(1) as line_num 
+      from kdw_ods.ods_renderpic_renderpic_s_d
+     where ds='${last1date}'  --参数要配
+)
+    select 'pic_id需唯一' as rule_name,line_num-pic_id_num as result,true as is_blocked
+      from tmp_cur 
+     where line_num-pic_id_num>0  --切记写正确情况的反面
+ union all 
+    select '需表不为空' as rule_name,line_num as result,true as is_blocked
+      from tmp_cur 
+     where line_num=0  --切记写正确情况的反面
+ union all 
+    select '需表1天波动值位于(0,0.02]区间内' as rule_name,result,true as is_blocked
+      from (
+            select case when tmp_last.line_num=0 then 0 else (tmp_cur.line_num-tmp_last.line_num)/tmp_last.line_num end as result
+              from tmp_cur join tmp_last
+            ) t 
+     where result<=0 or result>0.02  --切记写正确情况的反面 (这里相当于说如果tmp_last.line_num为0也要报错)
+
+【代码块 08】
+drop table if exists tmp_dqc_0_ods_saasaccount_organization_administrator_s_d_${bdp.system.bizdate};
+create table if not exists tmp_dqc_0_ods_saasaccount_organization_administrator_s_d_${bdp.system.bizdate} as
+select throw_exception_udf(rule_name) as str1 from 库.dqc_0_X where ds='${bdp.system.bizdate}' and is_blocked=true;
+drop table if exists tmp_dqc_0_ods_saasaccount_organization_administrator_s_d_${bdp.system.bizdate};
+
+【代码块 09】
+<error> org.apache.spark.sql.AnalysisException: No handler for UDF/UDAF/UDTF 'com.qunhe.hive.udf.generic.ThrowExceptionUdf': org.apache.hadoop.hive.ql.exec.UDFArgumentException: org.apache.hadoop.hive.ql.metadata.HiveException: XXXXXXX; line 1 pos 7
+org.apache.spark.sql.AnalysisException: No handler for UDF/UDAF/UDTF 'com.qunhe.hive.udf.generic.ThrowExceptionUdf': org.apache.hadoop.hive.ql.exec.UDFArgumentException: org.apache.hadoop.hive.ql.metadata.HiveException: XXXXXXX; line 1 pos 7
+
+XXXXXXX为某个强规则的rule_name
+
+【代码块 10】
+{"driverLog": [], "appLog": [{"id":"application_1686016325648_1941179","value":"User class threw exception: com.dtstack.engine.spark.common.exceptions.EnginePluginsSparkException: Execute failed, failed SQL is: create table if not exists tmp_dqc_0_ods_saasaccount_organization_administrator_s_d as select throw_exception_udf(rule_name) as str1 from kdw_ods.dqc_0_ods_saasaccount_organization_administrator_s_d where ds='20230825' and is_blocked=true\n\tat com.dtstack.engine.spark.sql.runner.SparkSQLProxyRunner.lambda$runJob$1(SparkSQLProxyRunner.java:67)\n\tat

@@ -1,0 +1,357 @@
+【代码块 01】
+--配置dqc
+create table if not exists dqc_0_x(
+  rule_name     string comment '规则名'
+ ,result        double comment '结果值'
+ ,is_blocked    boolean comment '是否强规则/是否阻塞'
+)
+PARTITIONED BY (ds string)
+LIFECYCLE 3650;
+
+【代码块 02】
+select 
+	'表需不为空' as rule_name
+	,count(1) as result
+	,true as is_blocked 
+from 
+	X 
+where ds='${bdp.system.bizdate}' 
+having count(1)=0;
+
+【代码块 03】
+select 
+	'字段A需唯一' as rule_name
+	,sum(cnt - 1) as result
+	,true as is_blocked
+from ( 
+	select 
+		字段A
+		,count(1) as cnt 
+	from 
+		X 
+	where ds='${bdp.system.bizdate}' 
+	group by 字段A 
+	having count(1) > 1
+) t
+having sum(cnt - 1)>0;
+
+【代码块 04】
+select
+	'字段A+字段B组合需唯一' as rule_name
+	,sum(cnt - 1) as result
+	,true as is_blocked
+from (
+	select 
+		字段A
+		,字段B
+		,count(1) as cnt 
+	from 
+		X 
+	where ds='${bdp.system.bizdate}' 
+	group by 字段A, 字段B 
+	having count(1) > 1 
+) t
+having sum(cnt - 1)>0;
+
+【代码块 05】
+select
+    '表行数波动检查' as rule_name
+    ,abs(today_count - avg_past_count)/today_count  as result
+    ,false as is_blocked
+from
+(
+    select count(1) as today_count
+    from X
+    where ds = '${bdp.system.bizdate}'
+) t1
+cross join
+(
+    select avg(cnt) as avg_past_count
+    from (
+        select ds, count(1) as cnt
+        from X
+        where ds between date_format(date_sub(to_date('${bdp.system.bizdate}', 'yyyyMMdd'), {N}), 'yyyyMMdd')
+                     and date_format(date_sub(to_date('${bdp.system.bizdate}', 'yyyyMMdd'), 1), 'yyyyMMdd')         
+		group by ds
+    ) t2
+) t2
+where abs(today_count - avg_past_count)/today_count > {threshold};
+
+【代码块 06】
+select 
+	'字段A格式校验' as rule_name
+	,count(1) as result
+	,false as is_blocked
+from 
+	X 
+where ds='${bdp.system.bizdate}' and not regexp_like(字段A, '^1[3-9]\\d{9}$');
+
+【代码块 07】
+select 
+	'字段A需唯一' as rule_name
+	,sum(cnt - 1) as result
+	,true as is_blocked
+from 
+( 
+	select 
+		字段A
+		,count(1) as cnt 
+	from 
+		X 
+	where ds='${bdp.system.bizdate}' 
+	group by 字段A 
+	having count(1) > 1
+) t
+having sum(cnt - 1)>0;
+
+【代码块 08】
+select
+	'字段A+字段B组合需唯一' as rule_name
+	,sum(cnt - 1) as result
+	,true as is_blocked
+from (
+	select 
+		字段A
+		,字段B
+		,count(1) as cnt 
+	from 
+		X 
+	where ds='${bdp.system.bizdate}' 
+	group by 字段A, 字段B 
+	having count(1) > 1 
+) t
+having sum(cnt - 1)>0;
+
+【代码块 09】
+select
+    '表行数波动检查' as rule_name
+    ,abs(today_count - avg_past_count)/today_count  as result
+    ,false as is_blocked
+from
+(
+    select count(1) as today_count
+    from X
+    where ds = '${bdp.system.bizdate}'
+) t1
+cross join
+(
+    select avg(cnt) as avg_past_count
+    from (
+        select ds, count(1) as cnt
+        from X
+        where ds between date_format(date_sub(to_date('${bdp.system.bizdate}', 'yyyyMMdd'), {N}), 'yyyyMMdd')
+                     and date_format(date_sub(to_date('${bdp.system.bizdate}', 'yyyyMMdd'), 1), 'yyyyMMdd')
+         group by ds
+    ) t2
+) t2
+where abs(today_count - avg_past_count)/today_count > {threshold};
+
+【代码块 10】
+select
+    '两表行数一致检测' as rule_name
+    ,abs(cnt1- cnt2) as result
+    ,true as is_blocked
+from
+(
+    select count(1) as cnt1
+    from X1
+    where ds = '${bdp.system.bizdate}'
+) t1
+cross join
+(
+  	select count(1) as cnt2
+    from X2
+    where ds = '${bdp.system.bizdate}' 
+) t2
+where cnt1<>cnt2
+
+【代码块 11】
+select 
+	'字段A精度校验' as rule_name
+	,count(1) as result
+	,true as is_blocked
+from X
+where ds='${bdp.system.bizdate}' and (字段A < {min_value} or 字段A > {max_value});
+
+【代码块 12】
+select 
+	'字段A非空' as rule_name
+	,count(1) as result
+	,true as is_blocked
+from X
+where ds='${bdp.system.bizdate}' and (字段A is null or 字段A = '')
+having count(1)>0
+;
+
+【代码块 13】
+select 
+	'字段A非空' as rule_name
+	,count(if(字段A is null or 字段A = '',1,NULL))/count(1) as result
+	,false as is_blocked
+from X
+where ds='${bdp.system.bizdate}' 
+having
+    count(if(字段A is null or 字段A = '',1,NULL))/count(1) > {threshold}
+;
+
+【代码块 14】
+select
+	'字段A+字段B组合需唯一' as rule_name
+	,sum(cnt - 1) as result
+	,true as is_blocked
+from (
+	select 
+		字段A
+		,字段B
+		,count(1) as cnt 
+	from 
+		X 
+	where ds='${bdp.system.bizdate}' 
+	group by 字段A, 字段B 
+	having count(1) > 1 
+) t
+having sum(cnt - 1)>0;
+
+【代码块 15】
+select 
+	'维度字段值检测' as rule_name
+	,count(1) as result
+	,true as is_blocked
+from X
+where ds='${bdp.system.bizdate}' and 字段A not like '%TEST%';
+
+【代码块 16】
+select 
+	'字段A非空' as rule_name
+	,count(1) as result
+	,true as is_blocked
+from X
+where ds='${bdp.system.bizdate}' and (字段A is null or 字段A = '')
+having count(1)>0
+;
+
+【代码块 17】
+select
+	'主外键一致检测' as rule_name
+	,count(1) as result 
+	,true as is_blocked
+from
+(
+	select 
+		字段A
+	from X1
+	where ds='${bdp.system.bizdate}'
+) t1 
+left join 
+(
+	select
+		字段B
+	from X2
+ 	where ds='${bdp.system.bizdate}'
+) t2
+on t1.字段A=t2.字段B
+where t2.字段B is null
+;
+
+【代码块 18】
+select
+	'字段A+字段B组合需唯一' as rule_name
+	,sum(cnt - 1) as result
+	,true as is_blocked
+from (
+	select 
+		字段A
+		,字段B
+		,count(1) as cnt 
+	from 
+		X 
+	where ds='${bdp.system.bizdate}' 
+	group by 字段A, 字段B 
+	having count(1) > 1 
+) t
+having sum(cnt - 1)>0;
+
+【代码块 19】
+select 
+	'汇总与明细一致性' as rule_name
+	,abs(report_val - detail_sum) as result
+	,true as is_blocked
+from 
+( 
+	select sum(指标字段A) as report_val from X1 where ds='${bdp.system.bizdate}'
+) t1
+cross join 
+( select sum(指标字段B) as detail_sum from X2 where ds='${bdp.system.bizdate}'
+) t2
+where abs(report_val - detail_sum) > 0;
+
+【代码块 20】
+select 
+	'计算字段准确性' as rule_name
+	,count(1) as result
+	,false as is_blocked
+from X
+where ds='${bdp.system.bizdate}' and (字段A < {min_val} or 字段A > {max_val});
+
+【代码块 21】
+select 
+	'计算字段准确性' as rule_name
+	,count(1) as result
+	,false as is_blocked
+from X
+where ds='${bdp.system.bizdate}' and 字段A*字段B<>字段C;
+
+【代码块 22】
+drop table if exists tmp_dqc_0_x_${bdp.system.bizdate};
+create table if not exists tmp_dqc_0_x_${bdp.system.bizdate} as
+select throw_exception_udf(rule_name) as str1 from dqc_0_x where ds='${bdp.system.bizdate}' and is_blocked=true;
+drop table if exists tmp_dqc_0_x_${bdp.system.bizdate};
+
+【代码块 23】
+--配置dqc
+create table if not exists `dqc_0_ods_fenshua123_businessaccount_s_d`
+(
+ `rule_name` string comment '规则名称'
+,`result` double comment '结果值'
+,`is_blocked` boolean comment '是否强规则'
+)
+partitioned by (ds string)
+;
+
+with tmp_cur as (
+    select count(1) as line_num
+          ,count(distinct account_id) as account_id_line_num
+      from kdw_ods.ods_fenshua123_businessaccount_s_d
+     where ds='${bdp.system.bizdate}'
+),
+tmp_last as (
+    select count(1) as line_num
+      from kdw_ods.ods_fenshua123_businessaccount_s_d
+     where ds='${last1date}'
+)
+insert overwrite table dqc_0_ods_fenshua123_businessaccount_s_d partition (ds='${bdp.system.bizdate}')
+    select '需表不为空' as rule_name,line_num as result,true as is_blocked from tmp_cur where line_num=0
+ union all
+    select 'account_id需唯一' as rule_name,line_num-account_id_line_num as result,true as is_blocked from tmp_cur where line_num-account_id_line_num>0
+ union all
+     select '需表1天波动值位于[0,0.05]区间内' as rule_name,result,true as is_blocked
+      from (
+            select case when tmp_last.line_num=0 then 0 else (tmp_cur.line_num-tmp_last.line_num)/tmp_last.line_num end as result
+              from tmp_cur join tmp_last
+            ) t 
+     where result<0 or result>0.05 
+;
+
+drop table if exists tmp_dqc_0_ods_fenshua123_businessaccount_s_d_${bdp.system.bizdate};
+create table if not exists tmp_dqc_0_ods_fenshua123_businessaccount_s_d_${bdp.system.bizdate} as
+select throw_exception_udf(rule_name) as str1 from kdw_ods.dqc_0_ods_fenshua123_businessaccount_s_d where ds='${bdp.system.bizdate}' and is_blocked=true;
+drop table if exists tmp_dqc_0_ods_fenshua123_businessaccount_s_d_${bdp.system.bizdate};
+
+【日志 01】
+<error> org.apache.spark.sql.AnalysisException: No handler for UDF/UDAF/UDTF 'com.qunhe.hive.udf.generic.ThrowExceptionUdf': org.apache.hadoop.hive.ql.exec.UDFArgumentException: org.apache.hadoop.hive.ql.metadata.HiveException: XXXXXXX; line 1 pos 7
+org.apache.spark.sql.AnalysisException: No handler for UDF/UDAF/UDTF 'com.qunhe.hive.udf.generic.ThrowExceptionUdf': org.apache.hadoop.hive.ql.exec.UDFArgumentException: org.apache.hadoop.hive.ql.metadata.HiveException: XXXXXXX; line 1 pos 7
+
+XXXXXXX为某个强规则的rule_name
+
+【日志 02】
+{"driverLog": [], "appLog": [{"id":"application_1686016325648_1941179","value":"User class threw exception: com.dtstack.engine.spark.common.exceptions.EnginePluginsSparkException: Execute failed, failed SQL is: create table if not exists tmp_dqc_0_ods_saasaccount_organization_administrator_s_d as select throw_exception_udf(rule_name) as str1 from kdw_ods.dqc_0_ods_saasaccount_organization_administrator_s_d where ds='20230825' and is_blocked=true\n\tat com.dtstack.engine.spark.sql.runner.SparkSQLProxyRunner.lambda$runJob$1(SparkSQLProxyRunner.java:67)\n\tat
