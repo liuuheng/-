@@ -1,0 +1,83 @@
+-- 统统不考虑分区列，这里只是做个说明，出口表如何生成
+-- 假设有一张dwd明细表，它有6个维度字段，忽略时间分区字段
+CREATE TABLE dwd_xx_i_d (
+    dim1 STRING,
+    dim2 STRING,
+    dim3 STRING,
+    dim4 STRING,
+    dim5 STRING,
+    dim6 STRING,
+    value Int
+);
+
+-- 假设有一张dws表，它是在dwd上面上卷了dim6，做了一个派生指标，忽略时间分区字段、
+-- 按天统计（这一步很重要，关键看板上的时间选择器的跨度）
+CREATE TABLE dws_xx_i_d (
+    dim1 STRING,
+    dim2 STRING,
+    dim3 STRING,
+    dim4 STRING,
+    dim5 STRING,
+	-- dim6在加工dws的过程已经被上卷
+    value_sum DECIMAL(16,2),
+);
+
+INSERT OVERWRITE TABLE dws_xx_i_d
+SELECT
+    dim1,
+    dim2,
+    dim3,
+    dim4,
+    dim5,
+	-- 按天统计的派生指标
+    SUM(value) AS value_sum
+FROM
+    dwd_xx_i_d
+GROUP BY
+    dim1,
+    dim2,
+    dim3,
+    dim4,
+    dim5
+;
+
+-- 假设有一张dm表，它是在dws上面上卷了dim5，做了三个出口的统计指标，忽略时间分区字段
+-- 按天统计（这一步很重要，关键看板上的时间选择器的跨度） 
+CREATE TABLE dw_xx_i_d (
+    dim1 STRING,
+    dim2 STRING,
+    dim3 STRING,
+	-- 如果出口层要对dim4做count(distinct),那么该维度在出口层强制保留
+    dim4 STRING,
+	-- dim5在加工dw出口表的过程已经被上卷
+    value1_bool boolean,
+    value2_sum DECIMAL(16,2),
+    value3_avg DECIMAL(16,2)
+);
+
+-- 在基于dw_xx_i_d之上就可以做任意时间跨度的的olap查询统计
+-- 1. 时间范围命中多分区
+-- 2. 去重可以捞多分区的维度值进行去重 
+-- 至此，不需要做任何的明细层维度单独重加工，也不需要看板直查dwd数据（理论上这一步是禁止的，后面我们约束出口表和看板的关联关系）
+INSERT OVERWRITE TABLE dw_xx_i_d
+SELECT
+    dim1,
+    dim2,
+    dim3,
+    dim4,
+	-- 按天统计的出口业务bool值判定，纯面向数据集市层
+    (CASE
+        WHEN value_sum > 10000 THEN TRUE
+        ELSE FALSE
+    END) AS value1_bool,
+ 	-- 按天统计的出口业务数值列，纯面向数据集市层
+	SUM(value_sum) AS value2_sum,
+ 	-- 按天统计的出口业务数值列，纯面向数据集市层
+ 	AVG(value_sum) AS value3_avg,
+FROM
+    dws_xx_i_d
+GROUP BY
+    dim1,
+    dim2,
+    dim3,
+    dim4;

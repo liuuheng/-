@@ -1,0 +1,1361 @@
+{
+  "queries": [
+    {
+      "case": "dashboard_filter",
+      "card_id": 23027,
+      "date": "2026-09-21~2026-09-27",
+      "extras": null,
+      "status": "completed",
+      "error": null,
+      "rows": [
+        [
+          "2026-09-21T00:00:00+08:00",
+          425.3599999999999,
+          231
+        ],
+        [
+          "2026-09-22T00:00:00+08:00",
+          646.7100000000003,
+          305
+        ],
+        [
+          "2026-09-23T00:00:00+08:00",
+          2412.65,
+          596
+        ],
+        [
+          "2026-09-24T00:00:00+08:00",
+          4852.24,
+          1019
+        ],
+        [
+          "2026-09-25T00:00:00+08:00",
+          1601.3600000000001,
+          408
+        ],
+        [
+          "2026-09-26T00:00:00+08:00",
+          2017.6300000000003,
+          495
+        ],
+        [
+          "2026-09-27T00:00:00+08:00",
+          5644.510000000001,
+          1268
+        ]
+      ],
+      "columns": [
+        "统计日期",
+        "总消耗",
+        "点击量"
+      ]
+    },
+    {
+      "case": "dashboard_filter",
+      "card_id": 23022,
+      "date": "2026-09-21~2026-09-27",
+      "extras": null,
+      "status": "completed",
+      "error": null,
+      "rows": [
+        [
+          17600.46
+        ]
+      ],
+      "columns": [
+        "总消耗"
+      ]
+    },
+    {
+      "case": "dashboard_filter",
+      "card_id": 23023,
+      "date": "2026-09-21~2026-09-27",
+      "extras": null,
+      "status": "completed",
+      "error": null,
+      "rows": [
+        [
+          0
+        ]
+      ],
+      "columns": [
+        "归因注册人数"
+      ]
+    },
+    {
+      "case": "dashboard_filter",
+      "card_id": 23024,
+      "date": "2026-09-21~2026-09-27",
+      "extras": null,
+      "status": "completed",
+      "error": null,
+      "rows": [
+        [
+          null
+        ]
+      ],
+      "columns": [
+        "注册CAC"
+      ]
+    },
+    {
+      "case": "dashboard_filter",
+      "card_id": 23025,
+      "date": "2026-09-21~2026-09-27",
+      "extras": null,
+      "status": "completed",
+      "error": null,
+      "rows": [
+        [
+          0.0
+        ]
+      ],
+      "columns": [
+        "D0 ROAS"
+      ]
+    },
+    {
+      "case": "dashboard_filter",
+      "card_id": 23028,
+      "date": "2026-09-21~2026-09-27",
+      "extras": null,
+      "status": "completed",
+      "error": null,
+      "rows": [
+        [
+          "2026-09-21T00:00:00+08:00",
+          0.0,
+          0.0
+        ],
+        [
+          "2026-09-22T00:00:00+08:00",
+          0.0,
+          0.0
+        ],
+        [
+          "2026-09-23T00:00:00+08:00",
+          0.0,
+          0.0
+        ],
+        [
+          "2026-09-24T00:00:00+08:00",
+          0.0,
+          0.0
+        ],
+        [
+          "2026-09-25T00:00:00+08:00",
+          0.0,
+          0.0
+        ],
+        [
+          "2026-09-26T00:00:00+08:00",
+          0.0,
+          0.0
+        ],
+        [
+          "2026-09-27T00:00:00+08:00",
+          0.0,
+          0.0
+        ]
+      ],
+      "columns": [
+        "统计日期",
+        "D0 ROAS",
+        "成熟D7 ROAS"
+      ]
+    },
+    {
+      "case": "dashboard_filter",
+      "card_id": 23029,
+      "date": "2026-09-21~2026-09-27",
+      "extras": null,
+      "status": "completed",
+      "error": null,
+      "rows": [
+        [
+          "360SEM",
+          "AI-行业词-业务",
+          0.0,
+          17,
+          0,
+          0,
+          0,
+          0.0,
+          0,
+          0,
+          0.0,
+          0.0,
+          0.0,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "360SEM",
+          "AI短剧",
+          258.94000000000005,
+          4774,
+          206,
+          0,
+          0,
+          0.0,
+          0,
+          0,
+          0.0,
+          258.94000000000005,
+          0.043150397989107664,
+          1.2569902912621362,
+          null,
+          0.0,
+          0.0,
+          null,
+          null
+        ],
+        [
+          "360SEM",
+          "LuxReal",
+          44.31,
+          706,
+          51,
+          0,
+          0,
+          0.0,
+          0,
+          0,
+          0.0,
+          44.31,
+          0.07223796033994334,
+          0.8688235294117648,
+          null,
+          0.0,
+          0.0,
+          null,
+          null
+        ],
+        [
+          "360SEM",
+          "竞品-上海",
+          423.35,
+          6955,
+          187,
+          0,
+          0,
+          0.0,
+          0,
+          0,
+          0.0,
+          423.35,
+          0.026887131560028758,
+          2.2639037433155083,
+          null,
+          0.0,
+          0.0,
+          null,
+          null
+        ],
+        [
+          "360SEM",
+          "竞品-业务",
+          46.38999999999999,
+          1677,
+          65,
+          0,
+          0,
+          0.0,
+          0,
+          0,
+          0.0,
+          46.38999999999999,
+          0.03875968992248062,
+          0.7136923076923076,
+          null,
+          0.0,
+          0.0,
+          null,
+          null
+        ],
+        [
+          "360SEM",
+          "竞品-南京",
+          78.25999999999999,
+          773,
+          25,
+          0,
+          0,
+          0.0,
+          0,
+          0,
+          0.0,
+          78.25999999999999,
+          0.03234152652005175,
+          3.1304,
+          null,
+          0.0,
+          0.0,
+          null,
+          null
+        ],
+        [
+          "360SEM",
+          "竞品-深圳",
+          40.38,
+          1281,
+          26,
+          0,
+          0,
+          0.0,
+          0,
+          0,
+          0.0,
+          40.38,
+          0.02029664324746292,
+          1.5530769230769232,
+          null,
+          0.0,
+          0.0,
+          null,
+          null
+        ],
+        [
+          "bingSEM",
+          "AI-竞品词-ID2",
+          11973.61,
+          14155,
+          2385,
+          0,
+          0,
+          0.0,
+          0,
+          0,
+          0.0,
+          11973.61,
+          0.1684916990462734,
+          5.020381551362684,
+          null,
+          0.0,
+          0.0,
+          null,
+          null
+        ],
+        [
+          "bingSEM",
+          "AI-竞品词-业务",
+          809.1300000000001,
+          823,
+          158,
+          0,
+          0,
+          0.0,
+          0,
+          0,
+          0.0,
+          809.1300000000001,
+          0.1919805589307412,
+          5.121075949367089,
+          null,
+          0.0,
+          0.0,
+          null,
+          null
+        ],
+        [
+          "bingSEM",
+          "AI-竞品词-业务-ID2",
+          292.02000000000004,
+          268,
+          52,
+          0,
+          0,
+          0.0,
+          0,
+          0,
+          0.0,
+          292.02000000000004,
+          0.19402985074626866,
+          5.6157692307692315,
+          null,
+          0.0,
+          0.0,
+          null,
+          null
+        ]
+      ],
+      "columns": [
+        "投放渠道",
+        "投放计划",
+        "总消耗",
+        "曝光量",
+        "点击量",
+        "归因注册人数",
+        "D0首购人数",
+        "D0累计净收入",
+        "成熟D7首购人数",
+        "D7成熟注册人数",
+        "成熟D7累计净收入",
+        "D7成熟cohort消耗",
+        "CTR",
+        "CPC",
+        "注册CAC",
+        "D0 ROAS",
+        "成熟D7 ROAS",
+        "D0首购率",
+        "成熟D7首购率"
+      ]
+    },
+    {
+      "case": "dashboard_filter",
+      "card_id": 23030,
+      "date": "2026-09-21~2026-09-27",
+      "extras": null,
+      "status": "completed",
+      "error": null,
+      "rows": [
+        [
+          "360SEM",
+          "AI-行业词-业务",
+          "AI短剧变现",
+          0.0,
+          4,
+          0,
+          0,
+          0,
+          0.0,
+          0,
+          0,
+          0.0,
+          0.0,
+          0.0,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "360SEM",
+          "AI-行业词-业务",
+          "短剧出海",
+          0.0,
+          13,
+          0,
+          0,
+          0,
+          0.0,
+          0,
+          0,
+          0.0,
+          0.0,
+          0.0,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "360SEM",
+          "AI短剧",
+          "AI动画短剧",
+          0.0,
+          2,
+          0,
+          0,
+          0,
+          0.0,
+          0,
+          0,
+          0.0,
+          0.0,
+          0.0,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "360SEM",
+          "AI短剧",
+          "AI短剧生成",
+          0.39,
+          29,
+          1,
+          0,
+          0,
+          0.0,
+          0,
+          0,
+          0.0,
+          0.39,
+          0.034482758620689655,
+          0.39,
+          null,
+          0.0,
+          0.0,
+          null,
+          null
+        ],
+        [
+          "360SEM",
+          "AI短剧",
+          "Al漫剧制作",
+          0.39,
+          4,
+          1,
+          0,
+          0,
+          0.0,
+          0,
+          0,
+          0.0,
+          0.39,
+          0.25,
+          0.39,
+          null,
+          0.0,
+          0.0,
+          null,
+          null
+        ],
+        [
+          "360SEM",
+          "AI短剧",
+          "ai短剧创作平台",
+          0.0,
+          2,
+          0,
+          0,
+          0,
+          0.0,
+          0,
+          0,
+          0.0,
+          0.0,
+          0.0,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "360SEM",
+          "AI短剧",
+          "ai短剧制作工具",
+          4.96,
+          26,
+          2,
+          0,
+          0,
+          0.0,
+          0,
+          0,
+          0.0,
+          4.96,
+          0.07692307692307693,
+          2.48,
+          null,
+          0.0,
+          0.0,
+          null,
+          null
+        ],
+        [
+          "360SEM",
+          "AI短剧",
+          "ai短剧制作软件",
+          0.48,
+          11,
+          1,
+          0,
+          0,
+          0.0,
+          0,
+          0,
+          0.0,
+          0.48,
+          0.09090909090909091,
+          0.48,
+          null,
+          0.0,
+          0.0,
+          null,
+          null
+        ],
+        [
+          "360SEM",
+          "AI短剧",
+          "ai短剧生成",
+          15.28,
+          458,
+          39,
+          0,
+          0,
+          0.0,
+          0,
+          0,
+          0.0,
+          15.28,
+          0.0851528384279476,
+          0.39179487179487177,
+          null,
+          0.0,
+          0.0,
+          null,
+          null
+        ],
+        [
+          "360SEM",
+          "AI短剧",
+          "ai短剧生成器",
+          0.97,
+          30,
+          2,
+          0,
+          0,
+          0.0,
+          0,
+          0,
+          0.0,
+          0.97,
+          0.06666666666666667,
+          0.485,
+          null,
+          0.0,
+          0.0,
+          null,
+          null
+        ]
+      ],
+      "columns": [
+        "投放渠道",
+        "投放计划",
+        "投放关键词",
+        "总消耗",
+        "曝光量",
+        "点击量",
+        "归因注册人数",
+        "D0首购人数",
+        "D0累计净收入",
+        "成熟D7首购人数",
+        "D7成熟注册人数",
+        "成熟D7累计净收入",
+        "D7成熟cohort消耗",
+        "CTR",
+        "CPC",
+        "注册CAC",
+        "D0 ROAS",
+        "成熟D7 ROAS",
+        "D0首购率",
+        "成熟D7首购率"
+      ]
+    },
+    {
+      "case": "dashboard_filter",
+      "card_id": 23031,
+      "date": "2026-09-21~2026-09-27",
+      "extras": null,
+      "status": "completed",
+      "error": null,
+      "rows": [
+        [
+          "LuxReal品牌词",
+          80.54,
+          263,
+          162,
+          0.6159695817490495,
+          0.49716049382716054
+        ],
+        [
+          "其他词",
+          16628.35,
+          25779,
+          3600,
+          0.13964855114628186,
+          4.618986111111111
+        ]
+      ],
+      "columns": [
+        "搜索词分类",
+        "搜索词报告消耗",
+        "曝光量",
+        "点击量",
+        "CTR",
+        "CPC"
+      ]
+    },
+    {
+      "case": "dashboard_filter",
+      "card_id": 23032,
+      "date": "2026-09-21~2026-09-27",
+      "extras": null,
+      "status": "completed",
+      "error": null,
+      "rows": [
+        [
+          "bingSEM",
+          "AI-竞品词-ID2",
+          "anishort",
+          "anishort",
+          "其他词",
+          0.0,
+          2,
+          0,
+          0.0,
+          null
+        ],
+        [
+          "bingSEM",
+          "AI-竞品词-ID2",
+          "libtv",
+          "libtv",
+          "其他词",
+          0.75,
+          422,
+          1,
+          0.002369668246445498,
+          0.75
+        ],
+        [
+          "bingSEM",
+          "AI-竞品词-ID2",
+          "libtv",
+          "libtv 哩布哩布 ai",
+          "其他词",
+          4.56,
+          1,
+          1,
+          1.0,
+          4.56
+        ],
+        [
+          "bingSEM",
+          "AI-竞品词-ID2",
+          "libtv",
+          "libtv官网",
+          "其他词",
+          13.71,
+          23,
+          1,
+          0.043478260869565216,
+          13.71
+        ],
+        [
+          "bingSEM",
+          "AI-竞品词-ID2",
+          "libtv.com",
+          "libtv官网",
+          "其他词",
+          0.0,
+          1,
+          0,
+          0.0,
+          null
+        ],
+        [
+          "bingSEM",
+          "AI-竞品词-ID2",
+          "libtv专业视频创作工具",
+          "liblib tv",
+          "其他词",
+          3.27,
+          2,
+          1,
+          0.5,
+          3.27
+        ],
+        [
+          "bingSEM",
+          "AI-竞品词-ID2",
+          "libtv专业视频创作工具",
+          "libtv",
+          "其他词",
+          3.24,
+          2,
+          1,
+          0.5,
+          3.24
+        ],
+        [
+          "bingSEM",
+          "AI-竞品词-ID2",
+          "libtv在线",
+          "libtv在线",
+          "其他词",
+          5.76,
+          1,
+          1,
+          1.0,
+          5.76
+        ],
+        [
+          "bingSEM",
+          "AI-竞品词-ID2",
+          "oiioii",
+          "oiioii",
+          "其他词",
+          0.0,
+          1,
+          0,
+          0.0,
+          null
+        ],
+        [
+          "bingSEM",
+          "AI-竞品词-ID2",
+          "seedance",
+          "seedance",
+          "其他词",
+          0.0,
+          75,
+          0,
+          0.0,
+          null
+        ]
+      ],
+      "columns": [
+        "投放渠道",
+        "投放计划",
+        "投放关键词",
+        "实际搜索词",
+        "搜索词分类",
+        "搜索词报告消耗",
+        "曝光量",
+        "点击量",
+        "CTR",
+        "CPC"
+      ]
+    },
+    {
+      "case": "dashboard_filter",
+      "card_id": 23026,
+      "date": "2026-09-21~2026-09-27",
+      "extras": null,
+      "status": "completed",
+      "error": null,
+      "rows": [
+        [
+          0.0
+        ]
+      ],
+      "columns": [
+        "成熟D7 ROAS"
+      ]
+    },
+    {
+      "case": "dashboard_filter",
+      "card_id": 23022,
+      "date": "2026-06-01~2026-06-07",
+      "extras": null,
+      "status": "completed",
+      "error": null,
+      "rows": [
+        [
+          28625.769999999997
+        ]
+      ],
+      "columns": [
+        "总消耗"
+      ]
+    },
+    {
+      "case": "dashboard_filter",
+      "card_id": 23031,
+      "date": "2026-06-01~2026-06-07",
+      "extras": null,
+      "status": "completed",
+      "error": null,
+      "rows": [],
+      "columns": [
+        "搜索词分类",
+        "搜索词报告消耗",
+        "曝光量",
+        "点击量",
+        "CTR",
+        "CPC"
+      ]
+    },
+    {
+      "case": "dashboard_filter",
+      "card_id": 23027,
+      "date": "2026-09-21~2026-10-04",
+      "extras": [
+        {
+          "id": "date_grain",
+          "type": "temporal-unit",
+          "value": "week"
+        },
+        {
+          "id": "ad_channel",
+          "type": "string/=",
+          "value": [
+            "bingSEM"
+          ]
+        }
+      ],
+      "status": "completed",
+      "error": null,
+      "rows": [
+        [
+          "2026-09-21T00:00:00+08:00",
+          16177.089999999998,
+          3526
+        ],
+        [
+          "2026-09-28T00:00:00+08:00",
+          28481.379999999997,
+          6739
+        ]
+      ],
+      "columns": [
+        "统计日期",
+        "总消耗",
+        "点击量"
+      ]
+    },
+    {
+      "case": "dashboard_filter",
+      "card_id": 23028,
+      "date": "2026-09-21~2026-10-04",
+      "extras": [
+        {
+          "id": "date_grain",
+          "type": "temporal-unit",
+          "value": "week"
+        },
+        {
+          "id": "ad_channel",
+          "type": "string/=",
+          "value": [
+            "bingSEM"
+          ]
+        }
+      ],
+      "status": "completed",
+      "error": null,
+      "rows": [
+        [
+          "2026-09-21T00:00:00+08:00",
+          0.0,
+          0.0
+        ],
+        [
+          "2026-09-28T00:00:00+08:00",
+          0.0,
+          0.0
+        ]
+      ],
+      "columns": [
+        "统计日期",
+        "D0 ROAS",
+        "成熟D7 ROAS"
+      ]
+    },
+    {
+      "case": "saved_card",
+      "card_id": 23015,
+      "status": "completed",
+      "error": null,
+      "row_count": 92,
+      "rows": [
+        [
+          "2026-07-12T00:00:00+08:00",
+          null,
+          null,
+          null,
+          null,
+          "2026-07-12T00:00:00+08:00",
+          "2026-07-12T00:00:00+08:00",
+          0,
+          1,
+          "数据覆盖不足",
+          "完整日"
+        ],
+        [
+          "2026-07-13T00:00:00+08:00",
+          null,
+          null,
+          null,
+          null,
+          "2026-07-13T00:00:00+08:00",
+          "2026-07-13T00:00:00+08:00",
+          0,
+          1,
+          "数据覆盖不足",
+          "完整日"
+        ],
+        [
+          "2026-07-14T00:00:00+08:00",
+          null,
+          null,
+          null,
+          null,
+          "2026-07-14T00:00:00+08:00",
+          "2026-07-14T00:00:00+08:00",
+          0,
+          1,
+          "数据覆盖不足",
+          "完整日"
+        ]
+      ]
+    },
+    {
+      "case": "saved_card",
+      "card_id": 23639,
+      "status": "completed",
+      "error": null,
+      "row_count": 1,
+      "rows": [
+        [
+          "2026-09-21T00:00:00+08:00",
+          273,
+          28,
+          18,
+          0.0659341,
+          "2026-09-21T00:00:00+08:00",
+          "2026-09-27T00:00:00+08:00",
+          "2026-10-04T00:00:00+08:00",
+          "2026-10-11T00:00:00+08:00",
+          "观察周期已完成"
+        ]
+      ]
+    },
+    {
+      "case": "saved_card",
+      "card_id": 23142,
+      "status": "completed",
+      "error": null,
+      "row_count": 6,
+      "rows": [
+        [
+          "2026-08-31T00:00:00+08:00",
+          2214,
+          2080,
+          713,
+          141,
+          189,
+          0.08536585365853659,
+          0.32204155374887083,
+          0.06368563685636856,
+          "已完整观察次周",
+          "部分周/分区缺失"
+        ],
+        [
+          "2026-09-07T00:00:00+08:00",
+          3726,
+          3511,
+          1082,
+          179,
+          261,
+          0.07004830917874397,
+          0.2903918411164788,
+          0.04804079441760601,
+          "已完整观察次周",
+          "完整周"
+        ],
+        [
+          "2026-09-14T00:00:00+08:00",
+          1332,
+          1311,
+          435,
+          98,
+          123,
+          0.09234234234234234,
+          0.32657657657657657,
+          0.07357357357357357,
+          "已完整观察次周",
+          "完整周"
+        ]
+      ]
+    }
+  ],
+  "saved_config_checks": [
+    {
+      "card_id": 23027,
+      "query_native_matches": true,
+      "stage_count": 2
+    },
+    {
+      "card_id": 23020,
+      "query_native_matches": true,
+      "stage_count": 1
+    },
+    {
+      "card_id": 23022,
+      "query_native_matches": true,
+      "stage_count": 2
+    },
+    {
+      "card_id": 23023,
+      "query_native_matches": true,
+      "stage_count": 2
+    },
+    {
+      "card_id": 23024,
+      "query_native_matches": true,
+      "stage_count": 2
+    },
+    {
+      "card_id": 23025,
+      "query_native_matches": true,
+      "stage_count": 2
+    },
+    {
+      "card_id": 23028,
+      "query_native_matches": true,
+      "stage_count": 2
+    },
+    {
+      "card_id": 23029,
+      "query_native_matches": true,
+      "stage_count": 2
+    },
+    {
+      "card_id": 23030,
+      "query_native_matches": true,
+      "stage_count": 2
+    },
+    {
+      "card_id": 23031,
+      "query_native_matches": true,
+      "stage_count": 2
+    },
+    {
+      "card_id": 23021,
+      "query_native_matches": true,
+      "stage_count": 1
+    },
+    {
+      "card_id": 23032,
+      "query_native_matches": true,
+      "stage_count": 2
+    },
+    {
+      "card_id": 23026,
+      "query_native_matches": true,
+      "stage_count": 2
+    },
+    {
+      "card_id": 23639,
+      "query_native_matches": true,
+      "stage_count": 1
+    },
+    {
+      "card_id": 23638,
+      "query_native_matches": true,
+      "stage_count": 1
+    },
+    {
+      "card_id": 23637,
+      "query_native_matches": true,
+      "stage_count": 1
+    },
+    {
+      "card_id": 23636,
+      "query_native_matches": true,
+      "stage_count": 1
+    },
+    {
+      "card_id": 23635,
+      "query_native_matches": true,
+      "stage_count": 1
+    },
+    {
+      "card_id": 23634,
+      "query_native_matches": true,
+      "stage_count": 1
+    },
+    {
+      "card_id": 23633,
+      "query_native_matches": true,
+      "stage_count": 1
+    },
+    {
+      "card_id": 23632,
+      "query_native_matches": true,
+      "stage_count": 1
+    },
+    {
+      "card_id": 23630,
+      "query_native_matches": true,
+      "stage_count": 1
+    },
+    {
+      "card_id": 23631,
+      "query_native_matches": true,
+      "stage_count": 1
+    },
+    {
+      "card_id": 23621,
+      "query_native_matches": true,
+      "stage_count": 1
+    },
+    {
+      "card_id": 23622,
+      "query_native_matches": true,
+      "stage_count": 1
+    },
+    {
+      "card_id": 23623,
+      "query_native_matches": true,
+      "stage_count": 1
+    },
+    {
+      "card_id": 23629,
+      "query_native_matches": true,
+      "stage_count": 1
+    },
+    {
+      "card_id": 23628,
+      "query_native_matches": true,
+      "stage_count": 1
+    },
+    {
+      "card_id": 23019,
+      "query_native_matches": true,
+      "stage_count": 1
+    },
+    {
+      "card_id": 23018,
+      "query_native_matches": true,
+      "stage_count": 1
+    },
+    {
+      "card_id": 23016,
+      "query_native_matches": true,
+      "stage_count": 1
+    },
+    {
+      "card_id": 23015,
+      "query_native_matches": true,
+      "stage_count": 1
+    },
+    {
+      "card_id": 23167,
+      "query_native_matches": true,
+      "stage_count": 1
+    },
+    {
+      "card_id": 23166,
+      "query_native_matches": true,
+      "stage_count": 1
+    },
+    {
+      "card_id": 23165,
+      "query_native_matches": true,
+      "stage_count": 1
+    },
+    {
+      "card_id": 23164,
+      "query_native_matches": true,
+      "stage_count": 1
+    },
+    {
+      "card_id": 23163,
+      "query_native_matches": true,
+      "stage_count": 1
+    },
+    {
+      "card_id": 23162,
+      "query_native_matches": true,
+      "stage_count": 1
+    },
+    {
+      "card_id": 23130,
+      "query_native_matches": true,
+      "stage_count": 1
+    },
+    {
+      "card_id": 23119,
+      "query_native_matches": true,
+      "stage_count": 1
+    },
+    {
+      "card_id": 23123,
+      "query_native_matches": true,
+      "stage_count": 1
+    },
+    {
+      "card_id": 23124,
+      "query_native_matches": true,
+      "stage_count": 1
+    },
+    {
+      "card_id": 23125,
+      "query_native_matches": true,
+      "stage_count": 1
+    },
+    {
+      "card_id": 23126,
+      "query_native_matches": true,
+      "stage_count": 1
+    },
+    {
+      "card_id": 23127,
+      "query_native_matches": true,
+      "stage_count": 1
+    },
+    {
+      "card_id": 23128,
+      "query_native_matches": true,
+      "stage_count": 1
+    },
+    {
+      "card_id": 23129,
+      "query_native_matches": true,
+      "stage_count": 1
+    },
+    {
+      "card_id": 23131,
+      "query_native_matches": true,
+      "stage_count": 1
+    },
+    {
+      "card_id": 23135,
+      "query_native_matches": true,
+      "stage_count": 1
+    },
+    {
+      "card_id": 23136,
+      "query_native_matches": true,
+      "stage_count": 1
+    },
+    {
+      "card_id": 23137,
+      "query_native_matches": true,
+      "stage_count": 1
+    },
+    {
+      "card_id": 23138,
+      "query_native_matches": true,
+      "stage_count": 1
+    },
+    {
+      "card_id": 23139,
+      "query_native_matches": true,
+      "stage_count": 1
+    },
+    {
+      "card_id": 23140,
+      "query_native_matches": true,
+      "stage_count": 1
+    },
+    {
+      "card_id": 23141,
+      "query_native_matches": true,
+      "stage_count": 1
+    },
+    {
+      "card_id": 23142,
+      "query_native_matches": true,
+      "stage_count": 1
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+[
+  {
+    "name": "commercial_by_registration_week",
+    "columns": [
+      "注册周",
+      "registrations",
+      "d0_users",
+      "d7_users",
+      "d30_users",
+      "d0_net_amount"
+    ],
+    "rows": [
+      [
+        "2026-08-31T00:00:00+08:00",
+        2214,
+        132,
+        143,
+        150,
+        4893.35
+      ],
+      [
+        "2026-09-07T00:00:00+08:00",
+        3771,
+        162,
+        188,
+        196,
+        7210.0
+      ],
+      [
+        "2026-09-14T00:00:00+08:00",
+        1383,
+        89,
+        102,
+        111,
+        3850.0
+      ],
+      [
+        "2026-09-21T00:00:00+08:00",
+        1012,
+        49,
+        63,
+        63,
+        1820.0
+      ],
+      [
+        "2026-09-28T00:00:00+08:00",
+        1600,
+        69,
+        78,
+        78,
+        4571.0
+      ]
+    ]
+  },
+  {
+    "name": "cohort_user_set_alignment",
+    "columns": [
+      "acquisition_users",
+      "commercial_users",
+      "acq_only",
+      "commercial_only"
+    ],
+    "rows": [
+      [
+        1012,
+        1012,
+        0,
+        0
+      ]
+    ]
+  },
+  {
+    "name": "qualified_partial_refund_amount_difference",
+    "columns": [
+      "partial_refund_orders",
+      "users",
+      "original_amount",
+      "net_amount",
+      "first_payment_users"
+    ],
+    "rows": [
+      [
+        4,
+        4,
+        2100.0,
+        46.68,
+        3
+      ]
+    ]
+  }
+]

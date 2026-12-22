@@ -1,0 +1,224 @@
+[
+  {
+    "dashboard_id": 2478,
+    "card_id": 23142,
+    "old_name": "Luxreal 获客｜注册用户每周转化与次周回访（全访客）",
+    "name": "Luxreal 获客｜注册用户每周转化与次周回访（全访客）",
+    "fields": [
+      "visualization_settings",
+      "dataset_query"
+    ]
+  },
+  {
+    "dashboard_id": 2478,
+    "card_id": 23141,
+    "old_name": "Luxreal 获客｜落地页每日访客数、注册数与注册率（全访客）",
+    "name": "Luxreal 获客｜落地页每日访客数、注册数与注册率（全访客）",
+    "fields": [
+      "visualization_settings"
+    ]
+  },
+  {
+    "dashboard_id": 2478,
+    "card_id": 23140,
+    "old_name": "Luxreal 获客｜落地页频道访客数、注册数与注册率（全访客）",
+    "name": "Luxreal 获客｜落地页频道访客数、注册数与注册率（全访客）",
+    "fields": [
+      "visualization_settings"
+    ]
+  },
+  {
+    "dashboard_id": 2478,
+    "card_id": 23139,
+    "old_name": "Luxreal 获客｜落地页频道每周访客数（全访客）",
+    "name": "Luxreal 获客｜落地页频道每周访客数（全访客）",
+    "fields": [
+      "visualization_settings"
+    ]
+  },
+  {
+    "dashboard_id": 2478,
+    "card_id": 23138,
+    "old_name": "Luxreal 获客｜首次访问来源每周注册率（全访客）",
+    "name": "Luxreal 获客｜首次访问来源每周注册率（全访客）",
+    "fields": [
+      "visualization_settings"
+    ]
+  },
+  {
+    "dashboard_id": 2478,
+    "card_id": 23137,
+    "old_name": "Luxreal 获客｜首次访问来源占比（全访客）",
+    "name": "Luxreal 获客｜首次访问来源占比（全访客）",
+    "fields": [
+      "visualization_settings"
+    ]
+  },
+  {
+    "dashboard_id": 2478,
+    "card_id": 23136,
+    "old_name": "Luxreal 获客｜每周访客数、注册数与注册率（全访客）",
+    "name": "Luxreal 获客｜每周访客数、注册数与注册率（全访客）",
+    "fields": [
+      "visualization_settings"
+    ]
+  },
+  {
+    "dashboard_id": 2478,
+    "card_id": 23135,
+    "old_name": "Luxreal 获客｜每日访客数、注册数与注册率（全访客）",
+    "name": "Luxreal 获客｜每日访客数、注册数与注册率（全访客）",
+    "fields": [
+      "visualization_settings"
+    ]
+  },
+  {
+    "dashboard_id": 2478,
+    "card_id": 23131,
+    "old_name": "Luxreal 获客｜数据时间与覆盖（全访客）",
+    "name": "Luxreal 获客｜数据时间与覆盖（全访客）",
+    "fields": [
+      "visualization_settings"
+    ]
+  },
+  {
+    "dashboard_id": 2478,
+    "card_id": 23129,
+    "old_name": "Luxreal 获客｜落地页每日访客数、注册数与注册率（新访客）",
+    "name": "Luxreal 获客｜落地页每日访客数、注册数与注册率（新访客）",
+    "fields": [
+      "visualization_settings"
+    ]
+  },
+  {
+    "dashboard_id": 2478,
+    "card_id": 23128,
+    "old_name": "Luxreal 获客｜落地页频道访客数、注册数与注册率（新访客）",
+    "name": "Luxreal 获客｜落地页频道访客数、注册数与注册率（新访客）",
+    "fields": [
+      "visualization_settings"
+    ]
+  },
+  {
+    "dashboard_id": 2478,
+    "card_id": 23127,
+    "old_name": "Luxreal 获客｜落地页频道每周访客数（新访客）",
+    "name": "Luxreal 获客｜落地页频道每周访客数（新访客）",
+    "fields": [
+      "visualization_settings"
+    ]
+  },
+  {
+    "dashboard_id": 2478,
+    "card_id": 23126,
+    "old_name": "Luxreal 获客｜首次访问来源每周注册率（新访客）",
+    "name": "Luxreal 获客｜首次访问来源每周注册率（新访客）",
+    "fields": [
+      "visualization_settings"
+    ]
+  },
+  {
+    "dashboard_id": 2478,
+    "card_id": 23125,
+    "old_name": "Luxreal 获客｜首次访问来源占比（新访客）",
+    "name": "Luxreal 获客｜首次访问来源占比（新访客）",
+    "fields": [
+      "visualization_settings"
+    ]
+  },
+  {
+    "dashboard_id": 2478,
+    "card_id": 23124,
+    "old_name": "Luxreal 获客｜每周访客数、注册数与注册率（新访客）",
+    "name": "Luxreal 获客｜每周访客数、注册数与注册率（新访客）",
+    "fields": [
+      "visualization_settings"
+    ]
+  },
+  {
+    "dashboard_id": 2478,
+    "card_id": 23123,
+    "old_name": "Luxreal 获客｜每日访客数、注册数与注册率（新访客）",
+    "name": "Luxreal 获客｜每日访客数、注册数与注册率（新访客）",
+    "fields": [
+      "visualization_settings"
+    ]
+  },
+  {
+    "dashboard_id": 2478,
+    "card_id": 23119,
+    "old_name": "Luxreal 获客｜数据时间与覆盖（新访客）",
+    "name": "Luxreal 获客｜数据时间与覆盖（新访客）",
+    "fields": [
+      "visualization_settings"
+    ]
+  },
+  {
+    "dashboard_id": 2478,
+    "card_id": 23130,
+    "old_name": "Luxreal 获客｜注册用户每周转化与次周回访（新访客）",
+    "name": "Luxreal 获客｜注册用户每周转化与次周回访（新访客）",
+    "fields": [
+      "visualization_settings",
+      "dataset_query"
+    ]
+  },
+  {
+    "dashboard_id": 2474,
+    "card_id": 23015,
+    "old_name": "LuxReal · 访问活跃 · 日趋势（DAU）",
+    "name": "LuxReal · 访问活跃 · 日趋势（DAU）",
+    "fields": [
+      "description"
+    ]
+  },
+  {
+    "dashboard_id": 2474,
+    "card_id": 23016,
+    "old_name": "LuxReal · 工具活跃 · 日趋势（DAU）",
+    "name": "LuxReal · 工具活跃 · 日趋势（DAU）",
+    "fields": [
+      "description"
+    ]
+  },
+  {
+    "dashboard_id": 2474,
+    "card_id": 23018,
+    "old_name": "LuxReal · 工具活跃 · 周趋势（WAU）",
+    "name": "LuxReal · 工具活跃 · 周趋势（WAU）",
+    "fields": [
+      "description"
+    ]
+  },
+  {
+    "dashboard_id": 2474,
+    "card_id": 23019,
+    "old_name": "LuxReal · 访问活跃 · 周趋势（WAU）",
+    "name": "LuxReal · 访问活跃 · 周趋势（WAU）",
+    "fields": [
+      "description"
+    ]
+  },
+  {
+    "dashboard_id": 2058,
+    "card_id": 23638,
+    "old_name": "LuxReal · 次日工具留存率 · 人数与留存趋势",
+    "name": "LuxReal · 工具次日留存率 · 人数与留存趋势",
+    "fields": [
+      "name",
+      "visualization_settings",
+      "dataset_query"
+    ]
+  },
+  {
+    "dashboard_id": 2058,
+    "card_id": 23639,
+    "old_name": "LuxReal · 次周工具留存率 · 人数与留存趋势",
+    "name": "LuxReal · 工具次周留存率 · 人数与留存趋势",
+    "fields": [
+      "name",
+      "visualization_settings",
+      "dataset_query"
+    ]
+  }
+]

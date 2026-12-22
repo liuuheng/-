@@ -1,0 +1,102 @@
+[
+  {
+    "name": "tool_user_set_difference",
+    "query": "with acquisition_tools as (\nwith request_params as (\n    select coalesce(cast('2026-09-21' as date), date_sub(current_date(), interval 3 month), null) as start_date\n        ,least(coalesce(cast('2026-10-04' as date), date_sub(current_date(), interval 1 day), null), date_sub(current_date(), interval 1 day)) as requested_end\n), q_available as (\n    select max(ds) as last_ds\n    from hive_prod.kdw_dw.dim_luxreal_usr_qhdi_s_d\n    where ds between '20260326' and date_format((select requested_end from request_params), '%Y%m%d')\n), u_available as (\n    select max(ds) as last_ds\n    from hive_prod.kdw_dw.dim_luxreal_usr_user_s_d\n    where ds between '20260326' and date_format((select requested_end from request_params), '%Y%m%d')\n), aq_params as (\n    select r.start_date\n        ,r.requested_end\n        ,str_to_date(least(q.last_ds, u.last_ds), '%Y%m%d') as end_date\n    from request_params r\n    cross join q_available q\n    cross join u_available u\n), aq_visitor_base as (\n    select str_to_date(ds, '%Y%m%d') as visit_date\n        ,qhdi\n        ,first_visit_date\n        ,coalesce(nullif(first_visit_traffic_type, ''), '未知') as traffic_type\n        ,coalesce(nullif(trim(first_visit_utm_source), ''),\n            nullif(regexp_extract(lower(first_visit_referer), '^https?://([^/:]+)', 1), ''), '直接访问/未知') as source\n        ,coalesce(nullif(first_visit_clean_uri, ''), '/') as landing_page\n        ,case\n            when coalesce(first_visit_clean_uri, '') in ('', '/', '/landing-page') then '首页/落地页'\n            when first_visit_clean_uri like '/festatic/%' then '活动推广页'\n            when first_visit_clean_uri like '/create-short-form%' then '短片创作'\n            when first_visit_clean_uri like '/create-video%' or first_visit_clean_uri like '/ai-video%' then '视频创作'\n            when first_visit_clean_uri like '/lux3d%' then 'Lux3D'\n            when first_visit_clean_uri like '/signin%' or first_visit_clean_uri like '/signup%' then '登录注册'\n            when first_visit_clean_uri like '/my-projects%' then '项目管理'\n            else '其他'\n        end as channel\n    from hive_prod.kdw_dw.dim_luxreal_usr_qhdi_s_d\n    where ds between date_format((select start_date from aq_params), '%Y%m%d') and date_format((select end_date from aq_params), '%Y%m%d')\n        and is_cur_day_visitor = true\n        \n), aq_users as (\n    select distinct qhdi\n        ,user_id\n        ,cast(created as date) as register_date\n    from hive_prod.kdw_dw.dim_luxreal_usr_user_s_d\n    where ds = date_format((select end_date from aq_params), '%Y%m%d')\n        and created >= (select start_date from aq_params)\n        and created < date_add((select end_date from aq_params), interval 1 day)\n        and qhdi is not null and qhdi <> ''\n        and user_id > 0\n)\n, aq_joined as (\n    select a.visit_date\n        ,cast(date_trunc('week', a.visit_date) as date) as period\n        ,a.qhdi\n        ,a.traffic_type\n        ,a.source\n        ,a.landing_page\n        ,a.channel\n        ,b.user_id\n    from aq_visitor_base a\n    left join aq_users b on a.qhdi = b.qhdi\n        and cast(date_trunc('week', a.visit_date) as date) = cast(date_trunc('week', b.register_date) as date)\n)\n, aq_cohort as (\n    select distinct period, user_id\n    from aq_joined\n    where user_id is not null and user_id <> 141\n), aq_site as (\n    select distinct user_id, str_to_date(ds, '%Y%m%d') as active_date\n    from hive_prod.kdw_dw.dwd_luxreal_flw_site_visit_i_d\n    where ds between date_format((select start_date from aq_params), '%Y%m%d') and date_format((select end_date from aq_params), '%Y%m%d')\n        and user_id > 0 and user_id <> 141\n), aq_site_coverage as (\n    select distinct str_to_date(ds, '%Y%m%d') as active_date\n    from hive_prod.kdw_dw.dwd_luxreal_flw_site_visit_i_d\n    where ds between date_format((select start_date from aq_params), '%Y%m%d') and date_format((select end_date from aq_params), '%Y%m%d')\n), aq_creation as (\n    select distinct user_id, cast(created as date) as active_date\n    from hive_prod.kdw_ods.ods_luxrealbizz_task_s_d\n    where ds = date_format((select end_date from aq_params), '%Y%m%d')\n        and created >= (select start_date from aq_params)\n        and created < date_add((select end_date from aq_params), interval 1 day)\n        and step in ('AI_ASSET_GEN', 'IMAGE_GEN_TASK', 'VIDEO_GEN_TASK', 'CANVAS_VIDEO_GENERATE')\n), aq_ranked_paid as (\n    select user_id, cast(success_time as date) as active_date\n        ,row_number() over (partition by user_id order by success_time, order_id) as pay_rank\n    from hive_prod.kdw_dw.dwd_luxreal_trd_toc_order_s_d\n    where ds = date_format((select end_date from aq_params), '%Y%m%d')\n        and status in ('SUCCESS', 'REFUNDED') and pay_amt > 0\n        and success_time < date_add((select end_date from aq_params), interval 1 day)\n), aq_paid as (\n    select user_id, active_date from aq_ranked_paid where pay_rank = 1\n), aq_flags as (\n    select c.period, c.user_id\n        ,max(if(s.active_date >= c.period and s.active_date < date_add(c.period, interval 7 day), 1, 0)) as visit_flag\n        ,max(if(s.active_date >= date_add(c.period, interval 7 day) and s.active_date < date_add(c.period, interval 14 day), 1, 0)) as retained_flag\n    from aq_cohort c\n    left join aq_site s on c.user_id = s.user_id\n        and s.active_date >= c.period and s.active_date < date_add(c.period, interval 14 day)\n    group by c.period, c.user_id\n), aq_creator_flags as (\n    select c.period, c.user_id, max(if(g.user_id is not null, 1, 0)) as creator_flag\n    from aq_cohort c\n    left join aq_creation g on c.user_id = g.user_id\n        and g.active_date >= c.period and g.active_date < date_add(c.period, interval 7 day)\n    group by c.period, c.user_id\n), aq_pay_flags as (\n    select c.period, c.user_id, max(if(g.user_id is not null, 1, 0)) as pay_flag\n    from aq_cohort c\n    inner join aq_users u on c.user_id = u.user_id\n    left join aq_paid g on c.user_id = g.user_id\n        and g.active_date >= u.register_date and g.active_date < date_add(c.period, interval 7 day)\n    group by c.period, c.user_id\n), aq_week_coverage as (\n    select w.period\n        ,count(distinct case when s.active_date >= w.period and s.active_date < date_add(w.period, interval 7 day) then s.active_date end) as cur_days\n        ,count(distinct case when s.active_date >= date_add(w.period, interval 7 day) and s.active_date < date_add(w.period, interval 14 day) then s.active_date end) as next_days\n    from (select distinct period from aq_cohort) w\n    left join aq_site_coverage s on s.active_date >= w.period and s.active_date < date_add(w.period, interval 14 day)\n    group by w.period\n)\nselect distinct c.user_id from aq_cohort c inner join aq_creation t on c.user_id=t.user_id and t.active_date>=c.period and t.active_date<date_add(c.period, interval 7 day) where c.period='2026-09-21'\n), active_tools as (\n-- 设计: doc/dev_design_doc/20261011-LuxReal访问工具活跃分区-Dev-Design.md\nwith act_requested as (\n    select\n        coalesce(cast('2026-09-21' as date), date_sub(current_date(), interval 30 day), null) as start_date\n        ,least(coalesce(cast('2026-09-27' as date), date_sub(current_date(), interval 1 day), null), date_sub(current_date(), interval 1 day)) as end_date\n), act_snapshots as (\n    select\n        (select max(ds) from hive_prod.kdw_dw.dim_luxreal_usr_user_s_d where ds between '20260326' and date_format(date_sub(current_date(), interval 1 day), '%Y%m%d')) as user_ds\n        ,(select max(ds) from hive_prod.kdw_dw.dim_luxreal_usr_qhdi_s_d where ds between '20260326' and date_format(date_sub(current_date(), interval 1 day), '%Y%m%d')) as qhdi_ds\n        ,(select max(ds) from hive_prod.kdw_ods.ods_luxrealbizz_task_s_d where ds between '20260326' and date_format(date_sub(current_date(), interval 1 day), '%Y%m%d')) as task_ds\n), act_calendar as (\n    select\n        str_to_date(c.`date`, '%Y%m%d') as active_date\n        ,str_to_date(c.start_mon, '%Y%m%d') as period_start\n    from hive_prod.kdw_dw.dim_calendar c\n    inner join act_requested p\n        on c.`date` between date_format(p.start_date, '%Y%m%d') and date_format(p.end_date, '%Y%m%d')\n), act_periods as (\n    select\n        period_start\n        ,min(active_date) as selected_start\n        ,max(active_date) as selected_end\n        ,count(*) as selected_days\n    from act_calendar\n    group by period_start\n), act_registered_users as (\n    select distinct\n        u.user_id\n        ,u.created as register_time\n        ,coalesce(nullif(q.first_visit_traffic_type, ''), '未知') as traffic_type\n    from hive_prod.kdw_dw.dim_luxreal_usr_user_s_d u\n    inner join act_snapshots s on u.ds = s.user_ds\n    left join hive_prod.kdw_dw.dim_luxreal_usr_qhdi_s_d q\n        on u.qhdi = q.qhdi\n        and q.ds = s.qhdi_ds\n    where u.user_id > 0\n        and u.user_id <> 141\n        and u.created is not null\n\n), act_events as (\n    select\n        t.created as event_time\n        ,t.user_id\n    from hive_prod.kdw_ods.ods_luxrealbizz_task_s_d t\n    inner join act_snapshots s on t.ds = s.task_ds\n    inner join act_requested p\n        on t.created >= p.start_date\n        and t.created < date_add(p.end_date, interval 1 day)\n    where t.step in ('AI_ASSET_GEN', 'IMAGE_GEN_TASK', 'VIDEO_GEN_TASK', 'CANVAS_VIDEO_GENERATE')\n        and t.user_id > 0\n        and t.user_id <> 141\n), act_classified as (\n    select distinct\n        c.period_start\n        ,e.user_id\n        ,case\n            when u.register_time is null then '未知'\n            when cast(u.register_time as date) between c.period_start and date_add(c.period_start, interval 6 day) then '是'\n            when cast(u.register_time as date) < c.period_start then '否'\n            else '未知'\n        end as is_new_registered_user\n    from act_events e\n    inner join act_calendar c on cast(e.event_time as date) = c.active_date\n    inner join act_registered_users u\n        on e.user_id = u.user_id\n        and e.event_time >= u.register_time\n    where true\n        \n), act_eligible as (\n    select\n        period_start\n        ,user_id\n        ,is_new_registered_user\n    from act_classified\n    where true\n        and is_new_registered_user = '是'\n), act_activity as (\n    select\n        period_start\n        ,count(distinct user_id) as active_users\n        ,count(distinct case when is_new_registered_user = '是' then user_id end) as new_active_users\n        ,count(distinct case when is_new_registered_user = '否' then user_id end) as old_active_users\n        ,count(distinct case when is_new_registered_user = '未知' then user_id end) as unknown_active_users\n    from act_eligible\n    group by period_start\n), act_source_coverage as (\n    select c.active_date\n    from act_calendar c\n    inner join act_snapshots s\n        on date_format(c.active_date, '%Y%m%d') <= least(s.task_ds, s.user_ds)\n), act_covered as (\n    select\n        c.period_start\n        ,count(*) as covered_days\n    from act_calendar c\n    inner join act_source_coverage s on c.active_date = s.active_date\n    group by c.period_start\n)\nselect distinct user_id from act_eligible\n), dwd_registration as (\n    select distinct user_id from hive_prod.kdw_dw.dwd_luxreal_flw_register_s_d\n    where ds='20261010' and register_time>='2026-09-21' and register_time<'2026-09-28'\n)\nselect count(distinct a.user_id) as acquisition_tools\n    ,count(distinct v.user_id) as active_tools\n    ,count(distinct case when a.user_id is null then v.user_id end) as active_only\n    ,count(distinct case when v.user_id is null then a.user_id end) as acquisition_only\n    ,count(distinct case when a.user_id is null and r.user_id is null then v.user_id end) as active_only_without_dwd_registration\n    ,count(distinct case when a.user_id is null and r.user_id is not null then v.user_id end) as active_only_with_dwd_registration\nfrom acquisition_tools a\nfull outer join active_tools v on a.user_id=v.user_id\nleft join dwd_registration r on v.user_id=r.user_id;",
+    "columns": [
+      "acquisition_tools",
+      "active_tools",
+      "active_only",
+      "acquisition_only",
+      "active_only_without_dwd_registration",
+      "active_only_with_dwd_registration"
+    ],
+    "rows": [
+      [
+        271,
+        273,
+        2,
+        0,
+        2,
+        0
+      ]
+    ]
+  },
+  {
+    "name": "commercial_exclusion_reasons",
+    "query": "with excluded as (\n    select user_id,'internal' as reason from hive_prod.kdw_ods.ods_finebi_tag_is_luxreal_internal_s_d where ds='20261010'\n    union all select user_id,'qunhe_mail' from hive_prod.kdw_dw.dws_usr_tag_user_info_s_d where ds='20261010' and is_qunhemail=true\n    union all select user_id,'team_tag_141' from hive_prod.kdw_ods.ods_usertag_user_tag_relation_s_d where ds='20261010' and tag_id=141\n), registrations as (\n    select distinct user_id from hive_prod.kdw_dw.dwd_luxreal_flw_register_s_d\n    where ds='20261010' and user_id>0 and user_id<>141\n        and register_time>='2026-09-21' and register_time<'2026-09-28'\n)\nselect e.reason,count(distinct r.user_id) as excluded_registration_users\nfrom registrations r inner join excluded e on r.user_id=e.user_id group by e.reason;",
+    "columns": [
+      "reason",
+      "excluded_registration_users"
+    ],
+    "rows": [
+      [
+        "team_tag_141",
+        6
+      ]
+    ]
+  },
+  {
+    "name": "payment_all_history_status_amount_difference",
+    "query": "select\n    count(distinct case when status='SUCCESS' and real_amt>0 then order_id end) as valid_orders\n    ,count(distinct case when status in ('SUCCESS','REFUNDED') and pay_amt>0 then order_id end) as ever_paid_orders\n    ,count(distinct case when status='SUCCESS' and real_amt>0 then user_id end) as valid_users\n    ,count(distinct case when status in ('SUCCESS','REFUNDED') and pay_amt>0 then user_id end) as ever_paid_users\n    ,sum(case when status='SUCCESS' and real_amt>0 then real_amt/100.0 else 0 end) as valid_real_amount\n    ,sum(case when status in ('SUCCESS','REFUNDED') and pay_amt>0 then real_amt/100.0 else 0 end) as ever_paid_real_amount\n    ,sum(case when status in ('SUCCESS','REFUNDED') and pay_amt>0 then pay_amt/100.0 else 0 end) as ever_paid_original_amount\n    ,count(distinct case when status='REFUNDED' and pay_amt>0 then order_id end) as refunded_paid_orders\nfrom hive_prod.kdw_dw.dwd_luxreal_trd_toc_order_s_d\nwhere ds='20261010' and user_id>0 and user_id<>141 and success_time<'2026-10-11';",
+    "columns": [
+      "valid_orders",
+      "ever_paid_orders",
+      "valid_users",
+      "ever_paid_users",
+      "valid_real_amount",
+      "ever_paid_real_amount",
+      "ever_paid_original_amount",
+      "refunded_paid_orders"
+    ],
+    "rows": [
+      [
+        8569,
+        8628,
+        4626,
+        4649,
+        1376777.5,
+        1376824.18,
+        1559978.0,
+        51
+      ]
+    ]
+  },
+  {
+    "name": "acquisition_same_registration_week_first_payment",
+    "card_id": 23165,
+    "columns": [
+      "周一日期",
+      "获客注册用户数",
+      "注册周付费用户数",
+      "注册周付费率",
+      "D0付费人数",
+      "D0付费率",
+      "D0首购金额（元）",
+      "D7付费人数",
+      "D7付费率",
+      "D30付费人数",
+      "D30付费率",
+      "D7观察状态",
+      "D30观察状态",
+      "统计周状态"
+    ],
+    "rows": [
+      [
+        "2026-09-21T00:00:00+08:00",
+        1016,
+        60,
+        0.05905511811023622,
+        49,
+        0.04822834645669291,
+        1820.0,
+        63,
+        0.06200787401574803,
+        null,
+        null,
+        "已完整观察",
+        "观察期未满",
+        "完整周"
+      ]
+    ]
+  }
+]

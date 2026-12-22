@@ -1,0 +1,32 @@
+[
+  {
+    "name": "current_hedou",
+    "columns": [
+      "flow_count",
+      "users",
+      "consumed_hedou"
+    ],
+    "rows": [
+      [
+        55515,
+        822,
+        16418983.0
+      ]
+    ]
+  },
+  {
+    "name": "without_legacy_hardcoded_users",
+    "columns": [
+      "flow_count",
+      "users",
+      "consumed_hedou"
+    ],
+    "rows": [
+      [
+        55931,
+        825,
+        16503368.0
+      ]
+    ]
+  }
+]

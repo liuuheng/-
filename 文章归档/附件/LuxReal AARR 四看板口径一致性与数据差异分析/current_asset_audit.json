@@ -1,0 +1,1082 @@
+[
+  {
+    "card_id": 23289,
+    "name": "LuxReal-累计付费用户周趋势",
+    "query_sha256": "8e3cbd24065e20563110491b100fb2bdf4c938ebd68b5755aa039d7a93f1efa2",
+    "uses_DIM": false,
+    "has_three_tags": null,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 23287,
+    "name": "Model-LuxReal累计付费用户",
+    "query_sha256": "ebab28444cf14644eead6aeb7552878bc7cd68d05e3dace1b22dbd2db415cdaf",
+    "uses_DIM": false,
+    "has_three_tags": null,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 18874,
+    "name": "Model-LuxReal个人支付订单",
+    "query_sha256": "3cc5da3e512d11bda4b92a3faa39397a0c6c413c2f76e280c8cbab9e18b0ccba",
+    "uses_DIM": true,
+    "has_three_tags": true,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 23288,
+    "name": "LuxReal-累计付费用户日趋势",
+    "query_sha256": "f0866b71d4a775ecc597914a60a457798ba3baf6b635bb69345294df381c36b4",
+    "uses_DIM": false,
+    "has_three_tags": null,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 23273,
+    "name": "LuxReal-首购商品收入日趋势",
+    "query_sha256": "4ae5ddfe51e6a71000ff75f00e222e86382dc6b966a6127b04afe073688dd029",
+    "uses_DIM": false,
+    "has_three_tags": null,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 23271,
+    "name": "LuxReal-整体支付生命周期收入周趋势",
+    "query_sha256": "65254ec89e00830f0321c1a4a5905a9bbd4dd631e20b5262b169c45f95cbecb0",
+    "uses_DIM": false,
+    "has_three_tags": null,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 23270,
+    "name": "LuxReal-整体商品收入周趋势",
+    "query_sha256": "46f905b07698968306043f905976c86df23d689e3562d10ac21e45d0f27d0655",
+    "uses_DIM": false,
+    "has_three_tags": null,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 23269,
+    "name": "LuxReal-整体收入周趋势",
+    "query_sha256": "a1a135b1a19945587313ed333979bb45eabe83b399cb6dc886b2258203d0d1e9",
+    "uses_DIM": false,
+    "has_three_tags": null,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 23268,
+    "name": "LuxReal-整体支付生命周期收入日趋势",
+    "query_sha256": "c9c8c12e4e9e525d7d0e7d3946436f64f9b46a154e5346b55462494a0da6c308",
+    "uses_DIM": false,
+    "has_three_tags": null,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 23267,
+    "name": "LuxReal-整体商品收入日趋势",
+    "query_sha256": "dae1a3a603c82376b7e3ee935ff84038f4fcaf409a41dfb44323fa3215cd9096",
+    "uses_DIM": false,
+    "has_three_tags": null,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 23266,
+    "name": "LuxReal-整体收入日趋势",
+    "query_sha256": "a74560a96f5ff4c46d843e2e1bc0efd775683d49e52ad53493d115c3f01aba63",
+    "uses_DIM": false,
+    "has_three_tags": null,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 23264,
+    "name": "LuxReal-上月付费用户数",
+    "query_sha256": "659bfe0fd5c10ffe1e9fdad9532c682684c15faac7d0b9cf3b18389cf4fd9c47",
+    "uses_DIM": false,
+    "has_three_tags": null,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 23262,
+    "name": "LuxReal-上月收入",
+    "query_sha256": "cd649fee41e76b1a45ebb0a72e9733de8ac22816f9aa79a507a1efa6f69e8a5a",
+    "uses_DIM": false,
+    "has_three_tags": null,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 23258,
+    "name": "LuxReal-上周收入",
+    "query_sha256": "34db3fa02083479f99673456e06dcdf2e812f2ad04d4d6e683b1ee8af5204f2e",
+    "uses_DIM": false,
+    "has_three_tags": null,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 23256,
+    "name": "LuxReal-昨日付费用户数",
+    "query_sha256": "9b0bc3b6d20c2f0a7f1643a94b8f04a2fb5eaafb309e2d5640f0e7a7b49b8583",
+    "uses_DIM": false,
+    "has_three_tags": null,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 23254,
+    "name": "LuxReal-昨日收入",
+    "query_sha256": "a4be8c7efed1489676238c5d528a228288ad85a9836647a2848de137ac11a300",
+    "uses_DIM": false,
+    "has_three_tags": null,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 23272,
+    "name": "LuxReal-首购收入日趋势",
+    "query_sha256": "babbbc6190c013509c36d34e5f4c9693b64a96fa4b3d95365d29da47c2c11e36",
+    "uses_DIM": false,
+    "has_three_tags": null,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 23260,
+    "name": "LuxReal-上周付费用户数",
+    "query_sha256": "41225dab4e52dc1bc44caf704981366373aa535724e91517ff85b24ddb5f2574",
+    "uses_DIM": false,
+    "has_three_tags": null,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 23286,
+    "name": "LuxReal-注册周截至周末首购明细",
+    "query_sha256": "3494465c77074f234c94ffff918ee65ca29ad40685d124a4dcd2f9ccc5a9d97b",
+    "uses_DIM": false,
+    "has_three_tags": null,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 23253,
+    "name": "Model-LuxReal-注册cohort商业化",
+    "query_sha256": "146c5fc88cd38bcdbdbaaa1463e1bdaad4313bd365cd2718142bac1f766d008c",
+    "uses_DIM": true,
+    "has_three_tags": true,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 23285,
+    "name": "LuxReal-成熟注册cohort D30首购周趋势",
+    "query_sha256": "e6534bd9779428ad7a6e954a265fce784d2a15e5cee801c4c336cdbbb3f4ad27",
+    "uses_DIM": false,
+    "has_three_tags": null,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 23284,
+    "name": "LuxReal-成熟注册cohort D7首购周趋势",
+    "query_sha256": "42c17feeaa0ed963d16cfe86dc2bd77852021dac22a534e1dd315de5c8e42fd9",
+    "uses_DIM": false,
+    "has_three_tags": null,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 23282,
+    "name": "LuxReal-注册cohort D0首购周趋势",
+    "query_sha256": "e85305c58e59fe717cb77d6c707e64ec7ac69fc16258486bf9cfc07eeb820102",
+    "uses_DIM": false,
+    "has_three_tags": null,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 23281,
+    "name": "LuxReal-成熟注册cohort D30首购日趋势",
+    "query_sha256": "bb23295691dbb85b4a5301cdf5fb3369e726699e0027a0d455cb5d977f61bd6b",
+    "uses_DIM": false,
+    "has_three_tags": null,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 23280,
+    "name": "LuxReal-成熟注册cohort D7首购日趋势",
+    "query_sha256": "f7f58db18e3014db8a4f1a980d1a6d402ef6eb89838f7d32c4c319fde0534045",
+    "uses_DIM": false,
+    "has_three_tags": null,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 23279,
+    "name": "LuxReal-注册cohort D0首购金额日趋势",
+    "query_sha256": "180d4c08cebe07f08d17d47a87de4297883646f006d8dda547da1c080bc0e5eb",
+    "uses_DIM": false,
+    "has_three_tags": null,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 23278,
+    "name": "LuxReal-注册cohort D0首购日趋势",
+    "query_sha256": "f59f5c4ebcf32688ae472601d86ee172762a33575f364f0a30eb3bab8b33fbcf",
+    "uses_DIM": false,
+    "has_three_tags": null,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 23277,
+    "name": "LuxReal-首购支付渠道收入周趋势",
+    "query_sha256": "c2dee02739f987f1c19f2b769bf0a1f8d59a289b042da86860c8f73b8d158be4",
+    "uses_DIM": false,
+    "has_three_tags": null,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 23276,
+    "name": "LuxReal-首购商品收入周趋势",
+    "query_sha256": "46980bfbef3b0134c1b5ceeca3190543a8d58ed40dbdc7f6df57c094354cbd9c",
+    "uses_DIM": false,
+    "has_three_tags": null,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 23275,
+    "name": "LuxReal-首购收入周趋势",
+    "query_sha256": "4c0c9c6df554aa039707c865409efb2492df6afbe82ecb329d564ccdffb4947b",
+    "uses_DIM": false,
+    "has_three_tags": null,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 23274,
+    "name": "LuxReal-首购支付渠道收入日趋势",
+    "query_sha256": "b916daa3078bdf280693c4bc9fd3a4ddc6119d42d83201a208ca882e2c1a30ca",
+    "uses_DIM": false,
+    "has_three_tags": null,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 23283,
+    "name": "LuxReal-注册cohort D0首购金额周趋势",
+    "query_sha256": "3487a3460b5de4ee3ac396eb3c68a7056f03530ea731aa4c3885bb6a3c096022",
+    "uses_DIM": false,
+    "has_three_tags": null,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 23027,
+    "name": "LuxReal投放-消耗与点击趋势",
+    "query_sha256": "3b085fdd4aa0df02c0bfdee892d4e69d42dbe2458f1f0be86d844aea6d3c01d6",
+    "uses_DIM": false,
+    "has_three_tags": null,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 23020,
+    "name": "Model-LuxReal国内投放与注册cohort",
+    "query_sha256": "b5e3659c5967cecfcf65af712f55afd979549f3064ed619e4e63053902876e9c",
+    "uses_DIM": true,
+    "has_three_tags": true,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 23022,
+    "name": "LuxReal投放-总消耗",
+    "query_sha256": "19a075a0092059a435f87b297b7d0145f5b6c36d620e0af60a5fb066bfb538aa",
+    "uses_DIM": false,
+    "has_three_tags": null,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 23023,
+    "name": "LuxReal投放-归因注册人数",
+    "query_sha256": "b0b12a18e5a6762ad5a99bba6821ab82cb881056424b3edee0607814705fe5ad",
+    "uses_DIM": false,
+    "has_three_tags": null,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 23024,
+    "name": "LuxReal投放-注册CAC",
+    "query_sha256": "4d46448358ef81e5457926b55af67d62a9aca197a791884d896a6f3704cec31b",
+    "uses_DIM": false,
+    "has_three_tags": null,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 23025,
+    "name": "LuxReal投放-D0 ROAS",
+    "query_sha256": "476256d56908a9a1fa8a2e028ccfbd8b3f3a8e18671fbe67d7c68a9541c84e4a",
+    "uses_DIM": false,
+    "has_three_tags": null,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 23028,
+    "name": "LuxReal投放-D0与成熟D7 ROAS趋势",
+    "query_sha256": "7b0c0e2de391da1747499af6773912487773f88b438f74066c9368ed40d698db",
+    "uses_DIM": false,
+    "has_three_tags": null,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 23029,
+    "name": "LuxReal投放-计划效果明细",
+    "query_sha256": "8c1d6dbf12a1d46568aa0a23aa256fa9911d9da29ca899075f5eeb1ecec2ccce",
+    "uses_DIM": false,
+    "has_three_tags": null,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 23030,
+    "name": "LuxReal投放-关键词效果明细",
+    "query_sha256": "391edbe6087a66ef57c0877de378c5d2add65d407dad68d1fbc4730f2d553389",
+    "uses_DIM": false,
+    "has_three_tags": null,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 23031,
+    "name": "LuxReal投放-实际搜索词品牌词分析",
+    "query_sha256": "f5d07fc28e95a6b10500a0c81ff67cbe08fa6e5b0a3d9b1cd1381cd956ac2362",
+    "uses_DIM": false,
+    "has_three_tags": null,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 23021,
+    "name": "Model-LuxReal国内实际搜索词报告",
+    "query_sha256": "5f54a377951726b2655d9d70bffd97bd931e5f621a1f40eab5bffa172db39fc6",
+    "uses_DIM": false,
+    "has_three_tags": null,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 23032,
+    "name": "LuxReal投放-实际搜索词明细",
+    "query_sha256": "8ef2ab4ddf7ff61d43f4e73ac9501746bdd5d38e787f879466d28dba570e7924",
+    "uses_DIM": false,
+    "has_three_tags": null,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 23026,
+    "name": "LuxReal投放-成熟D7 ROAS",
+    "query_sha256": "78d56f88e1b3fa77565d7edb20f1fdc36381d24d511074ec364b251b669e848d",
+    "uses_DIM": false,
+    "has_three_tags": null,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 18912,
+    "name": "LuxReal-每日付费用户首次访问渠道明细",
+    "query_sha256": "401b93e89ba0de1f2e05066d1ebeaed6a6971f4a939c9ed7191a1cc442b02621",
+    "uses_DIM": false,
+    "has_three_tags": null,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 18911,
+    "name": "LuxReal-每日付费用户首次访问渠道",
+    "query_sha256": "2f98e89d90c085d7d02a94a64d580c6578b71a860f949d61b375a1c0d8a4b0dc",
+    "uses_DIM": false,
+    "has_three_tags": null,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 18910,
+    "name": "LuxReal-每日注册用户首次访问渠道转化明细",
+    "query_sha256": "cadec0a58cd5d500dcfcf448ee86a5f19107b945f4ece80ebe6743ccbb388150",
+    "uses_DIM": false,
+    "has_three_tags": null,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 18908,
+    "name": "LuxReal-每日新签用户首次访问渠道",
+    "query_sha256": "ed4cc1a557fe0ad086180e2cb912e50a72cde455351e767ca1c7b86187b6c688",
+    "uses_DIM": false,
+    "has_three_tags": null,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 18907,
+    "name": "LuxReal-每日注册到当日首购转化率",
+    "query_sha256": "b1219addd73eebb4d0d67d245e4fc27cab98206a23c36fa073f63aa1f9fe8ba5",
+    "uses_DIM": false,
+    "has_three_tags": null,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 18905,
+    "name": "LuxReal-每日首购用户注册到付费时间分布",
+    "query_sha256": "fb444446c653ab125d73e911d134fee5fc5e59265cedf8ad55db65b188e1a4f3",
+    "uses_DIM": false,
+    "has_three_tags": null,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 18900,
+    "name": "LuxReal-每日个人团队消耗用户数",
+    "query_sha256": "db9d867d241b3dc7e47d5dc8e2e88b850aa0fecb5ba542664c2c865b0d3038b2",
+    "uses_DIM": false,
+    "has_three_tags": null,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 18890,
+    "name": "Model-LuxReal核豆消费明细",
+    "query_sha256": "420ea22a0472b46c0ab275dde70d4d05da63129151ca92360a3d9ea8cc76ee82",
+    "uses_DIM": true,
+    "has_three_tags": true,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 18901,
+    "name": "LuxReal-每日个人团队核豆消耗",
+    "query_sha256": "624ee301e5adaee621560fe00f9674d37410f6e7b5ac14fc80cbc829fc822588",
+    "uses_DIM": false,
+    "has_three_tags": null,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 18896,
+    "name": "LuxReal-核豆消耗总数",
+    "query_sha256": "868dcf4b6822bdc220e12a81d6e6d3843542f24a7ff1e5a07a4f36268c558c08",
+    "uses_DIM": false,
+    "has_three_tags": null,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 18895,
+    "name": "LuxReal-每日核豆消耗趋势",
+    "query_sha256": "46ad05ac5504e94fd5406c09445ec8dd0f928957c28d8c2b36c884f2af37a16f",
+    "uses_DIM": false,
+    "has_three_tags": null,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 18894,
+    "name": "LuxReal-积分消耗总数",
+    "query_sha256": "472f59ab768522abb64108d617a08d89ab532b7a095dabe0c7acf905309fe88a",
+    "uses_DIM": false,
+    "has_three_tags": null,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 18893,
+    "name": "LuxReal-核豆消费次数",
+    "query_sha256": "53d485d7ac5444205dd922e776d541510a4a4f97027761558acc6ed8a8248b4c",
+    "uses_DIM": false,
+    "has_three_tags": null,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 18892,
+    "name": "LuxReal-核豆消耗用户数",
+    "query_sha256": "79bdbe75410fa039750ce7f8db1032bb1e5d8bd8e6e613daf862cc70ee3a3e6d",
+    "uses_DIM": false,
+    "has_three_tags": null,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 18882,
+    "name": "LuxReal-每日支付状态趋势",
+    "query_sha256": "9fadb46c5b8c9fa57b4d83232895ea0854eefc52cb7b2f9aa07a1810526c5438",
+    "uses_DIM": false,
+    "has_three_tags": null,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 18885,
+    "name": "LuxReal-支付汇总明细",
+    "query_sha256": "9de54bc167ecdf574903ab6e3f73493086eac87aa5b40841135688ae4864d1f3",
+    "uses_DIM": false,
+    "has_three_tags": null,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 23639,
+    "name": "LuxReal · 工具次周留存率 · 人数与留存趋势",
+    "query_sha256": "73b55f0786f92a685ffe9cfee4b95ca1aab8c97d4ee5757116e3e29e7e718b71",
+    "uses_DIM": true,
+    "has_three_tags": true,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 23638,
+    "name": "LuxReal · 工具次日留存率 · 人数与留存趋势",
+    "query_sha256": "2d34bff218c45cbeedf9f1049222d62a8e03467b88a52287dd0506327023cc34",
+    "uses_DIM": true,
+    "has_three_tags": true,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 23637,
+    "name": "LuxReal · 付费用户活跃占比 · 周趋势",
+    "query_sha256": "e75381bdb9f8e73cb6d0e9e9eccd95249d62dc552292255bc326d7ff5e42c2b7",
+    "uses_DIM": true,
+    "has_three_tags": true,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 23636,
+    "name": "LuxReal · 付费用户活跃占比 · 日趋势",
+    "query_sha256": "87e484e5a008879f0f5edc74913c81dd16e4697b5c96fd71b83b558eb7d5f41a",
+    "uses_DIM": true,
+    "has_three_tags": true,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 23635,
+    "name": "LuxReal · 工具活跃占比 · 周趋势",
+    "query_sha256": "73fcbed5fcd9cf032e7371e7422dfcd37cec7b6584c2d353d33742c07da28d26",
+    "uses_DIM": true,
+    "has_three_tags": true,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 23634,
+    "name": "LuxReal · 工具活跃占比 · 日趋势",
+    "query_sha256": "38d694da623bc9de47833a3959343689cce6190939b588d04fa9dd220e994930",
+    "uses_DIM": true,
+    "has_three_tags": true,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 23633,
+    "name": "LuxReal · 付费用户活跃人数 · 周趋势",
+    "query_sha256": "7de61a4bf35eaef0837aab9812f1d581b2f2a529cbd64047be2f8c480939a945",
+    "uses_DIM": true,
+    "has_three_tags": true,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 23632,
+    "name": "LuxReal · 付费用户活跃人数 · 日趋势",
+    "query_sha256": "46932943a197933c8fb0dc55dc7558f28cb2b7e9c2bcd21959502dfd0054f6f9",
+    "uses_DIM": true,
+    "has_three_tags": true,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 23630,
+    "name": "LuxReal · D0 关键路径注册转化率趋势",
+    "query_sha256": "397889b7976718047da17b616fa4472e300a0ebba8c91148b90d05c67af9c0ea",
+    "uses_DIM": true,
+    "has_three_tags": true,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 23631,
+    "name": "LuxReal · D7 关键路径注册转化率趋势 · 按注册周",
+    "query_sha256": "569ca6613ff54651c346296a426eebb4182bd5ea9645f5a59089b3eb826c452f",
+    "uses_DIM": true,
+    "has_three_tags": true,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 23624,
+    "name": "LuxReal · 昨日注册 · D0 关键路径转化漏斗",
+    "query_sha256": "7511fade831b386eb81ba455d28ec2c04ca75f0f189b83d8b3ceefa3f80ca82e",
+    "uses_DIM": true,
+    "has_three_tags": true,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 23621,
+    "name": "LuxReal · 激活人数概览（D0 / D7）",
+    "query_sha256": "cc688613ae53141439db768342f76ab0d92c95a1dfc345ad5f49a5d26ed1dcd9",
+    "uses_DIM": true,
+    "has_three_tags": true,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 23622,
+    "name": "LuxReal · D0 激活趋势（注册人数 / 激活人数 / 激活率）",
+    "query_sha256": "b39b036d79b761186417e7c15bffbb93ae4647a99cd97952b1551e39e836ccde",
+    "uses_DIM": true,
+    "has_three_tags": true,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 23623,
+    "name": "LuxReal · D7 激活趋势 · 按注册周",
+    "query_sha256": "7061ad46ee1b1e637217355c6be1cb60ec513e300981a12217d188946868ec89",
+    "uses_DIM": true,
+    "has_three_tags": true,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 23625,
+    "name": "LuxReal · 上上周注册 · D7 关键路径转化漏斗",
+    "query_sha256": "34e0fabf22b420abcf33f8cf75e4adf565003878cff39f9ef41d03fb928b2ae1",
+    "uses_DIM": true,
+    "has_three_tags": true,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 23626,
+    "name": "LuxReal · 昨日注册 · D0 关键路径 UV 与转化率",
+    "query_sha256": "14ef2b54b91b391eac66884c4ab2db0a1f14355f728f84777a5e890d77b7c76f",
+    "uses_DIM": true,
+    "has_three_tags": true,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 23627,
+    "name": "LuxReal · 上上周注册 · D7 关键路径 UV 与转化率",
+    "query_sha256": "fcbd42ff467b80e1e3eb172bcbe2d97608cdb6314d6a3c295952170f6b416766",
+    "uses_DIM": true,
+    "has_three_tags": true,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 23629,
+    "name": "LuxReal · D7 激活明细 · 按注册周",
+    "query_sha256": "5426085314273154de234cdd1dbdc73350989a40e6c241cd16c9c669facca6a5",
+    "uses_DIM": true,
+    "has_three_tags": true,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 23628,
+    "name": "LuxReal · D0 注册日激活明细",
+    "query_sha256": "8d7b285261832fa1759739d1897f997c60c19f7dc30b2228a5657007c0b16d2b",
+    "uses_DIM": true,
+    "has_three_tags": true,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 23019,
+    "name": "LuxReal · 访问活跃 · 周趋势（WAU）",
+    "query_sha256": "81ff917936a301387126c39f2e7af05b45af0968b9f92b01feeeae7570329910",
+    "uses_DIM": true,
+    "has_three_tags": true,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 23018,
+    "name": "LuxReal · 工具活跃 · 周趋势（WAU）",
+    "query_sha256": "a55782d8ad0ade93880d8d816132182db5b15769becc2629741034cf9236643c",
+    "uses_DIM": true,
+    "has_three_tags": true,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 23016,
+    "name": "LuxReal · 工具活跃 · 日趋势（DAU）",
+    "query_sha256": "52b82dcc25001bfe5961f5b291997083730fe9c6cdbd8a5aac6b72a15317cdf4",
+    "uses_DIM": true,
+    "has_three_tags": true,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 23015,
+    "name": "LuxReal · 访问活跃 · 日趋势（DAU）",
+    "query_sha256": "bb6ada5bfe63ca18d97b12c13503025b330ac1964ec765f3528b576f3f038951",
+    "uses_DIM": true,
+    "has_three_tags": true,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 23167,
+    "name": "Luxreal 获客｜每日付费转化（全访客）",
+    "query_sha256": "ce7e079f931286f2a02c9405d340774afb5e9615a157220e9ed017295b051e41",
+    "uses_DIM": true,
+    "has_three_tags": true,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 23166,
+    "name": "Luxreal 获客｜每周付费率（全访客）",
+    "query_sha256": "0bdffa9301398522e97f046734d89fe424a723c22bbbb9a49d310e57a60b9da1",
+    "uses_DIM": true,
+    "has_three_tags": true,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 23165,
+    "name": "Luxreal 获客｜每周付费转化（全访客）",
+    "query_sha256": "d600fe8616d5f282af2e802654ea8dbf98b069b3bcfd5b99f70351da8b9ad386",
+    "uses_DIM": true,
+    "has_three_tags": true,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 23164,
+    "name": "Luxreal 获客｜每日付费转化（新访客）",
+    "query_sha256": "2d1a535acbdd2701ab9fbdab3a075927412da3489c9a126c2e40a069cd6c5b3b",
+    "uses_DIM": true,
+    "has_three_tags": true,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 23163,
+    "name": "Luxreal 获客｜每周付费率（新访客）",
+    "query_sha256": "353f2a0f0d1595c0634b14c6f3e6cfab1418e2b4cfbf05d15c123eeabb307a2e",
+    "uses_DIM": true,
+    "has_three_tags": true,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 23162,
+    "name": "Luxreal 获客｜每周付费转化（新访客）",
+    "query_sha256": "860d4764413a2168e108c084db5bd4c45d84542d54d65cf6a81e4637ab6ecce4",
+    "uses_DIM": true,
+    "has_three_tags": true,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 23143,
+    "name": "Luxreal 获客｜昨日访客数（新访客）",
+    "query_sha256": "7d809b8f96a1571829901a9918191afa8143f6190ff36cc53d9c8cad2a8b1f40",
+    "uses_DIM": true,
+    "has_three_tags": true,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 23144,
+    "name": "Luxreal 获客｜昨日注册数（新访客）",
+    "query_sha256": "88aa70e6f495b0b8f05081b872825c84516fa6c9bd948ac121220f886ceb925a",
+    "uses_DIM": true,
+    "has_three_tags": true,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 23145,
+    "name": "Luxreal 获客｜昨日注册率（新访客）",
+    "query_sha256": "cefc19129404c4a343911673757b9ef520fb777fcedc4dcec5c048b27dca176d",
+    "uses_DIM": true,
+    "has_three_tags": true,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 23146,
+    "name": "Luxreal 获客｜上周访客数（新访客）",
+    "query_sha256": "724fe338fdc35834c008a2a07aada1dea071c6abe926e3a717f52fd69a3ad79a",
+    "uses_DIM": true,
+    "has_three_tags": true,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 23148,
+    "name": "Luxreal 获客｜上周注册率（新访客）",
+    "query_sha256": "8e534e19d1b77581f86e1a6fa01b71084007f4800724812cb583e9ff7f9e53f4",
+    "uses_DIM": true,
+    "has_three_tags": true,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 23149,
+    "name": "Luxreal 获客｜昨日访客数（全访客）",
+    "query_sha256": "bdd872164e5bbe804954606a884016bc35a5eb5ad83b14f5dea367a387bdf39f",
+    "uses_DIM": true,
+    "has_three_tags": true,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 23150,
+    "name": "Luxreal 获客｜昨日注册数（全访客）",
+    "query_sha256": "329fe964da74616fc50ff49e59aacc0cf6a5504f0ec1016b074dd0403fd60b44",
+    "uses_DIM": true,
+    "has_three_tags": true,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 23151,
+    "name": "Luxreal 获客｜昨日注册率（全访客）",
+    "query_sha256": "89c7a7bc5974649af13bcdf3aec426db427d859bf8a64b2291b2b6909e20f189",
+    "uses_DIM": true,
+    "has_three_tags": true,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 23152,
+    "name": "Luxreal 获客｜上周访客数（全访客）",
+    "query_sha256": "c100b2adae0fd02abe26642bb489a3bd7a270dcc8826606e7bcde0417b9106a9",
+    "uses_DIM": true,
+    "has_three_tags": true,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 23153,
+    "name": "Luxreal 获客｜上周注册数（全访客）",
+    "query_sha256": "c79bd1cdca5127473cb1a1e5b7fd357705632b3ff488a23b20a30c832b7dfe50",
+    "uses_DIM": true,
+    "has_three_tags": true,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 23154,
+    "name": "Luxreal 获客｜上周注册率（全访客）",
+    "query_sha256": "cce42b85ee5085ee05c6fb85cdf5a963c61c1ea35f9aa29d190598de0de958f1",
+    "uses_DIM": true,
+    "has_three_tags": true,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 23147,
+    "name": "Luxreal 获客｜上周注册数（新访客）",
+    "query_sha256": "93af7098185ee782995aabd2316d5c075673f98ac465fe6c2fb62a3b0502ab45",
+    "uses_DIM": true,
+    "has_three_tags": true,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 23130,
+    "name": "Luxreal 获客｜注册用户每周转化与次周回访（新访客）",
+    "query_sha256": "ac9c46e5f684b6c5a73adb63b4554ea88eb9a4ef820f465fdc73d418d155be7a",
+    "uses_DIM": true,
+    "has_three_tags": true,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 23119,
+    "name": "Luxreal 获客｜数据时间与覆盖（新访客）",
+    "query_sha256": "f1c31e2fd9fda4b2b7a9157423625ecdef77b3575f65d1c423f6b4505038192c",
+    "uses_DIM": true,
+    "has_three_tags": true,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 23123,
+    "name": "Luxreal 获客｜每日访客数、注册数与注册率（新访客）",
+    "query_sha256": "a624ba629b63de0168671f5a3f8814a4bef0ce4d74b1d13683db670f4c5add16",
+    "uses_DIM": true,
+    "has_three_tags": true,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 23124,
+    "name": "Luxreal 获客｜每周访客数、注册数与注册率（新访客）",
+    "query_sha256": "189f93aac5adb94b815f27f5ad08097c339f3c4eeceea03432986cebc8745e38",
+    "uses_DIM": true,
+    "has_three_tags": true,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 23125,
+    "name": "Luxreal 获客｜首次访问来源占比（新访客）",
+    "query_sha256": "942947da8ac6e852a8d66275edced2e59179bfb302a5ea3af48ad46d5cf18f6b",
+    "uses_DIM": true,
+    "has_three_tags": true,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 23126,
+    "name": "Luxreal 获客｜首次访问来源每周注册率（新访客）",
+    "query_sha256": "ecc83468bb2f89eb313ef6bf9157eeac98c22969bdffc4a8875e17fa066d1782",
+    "uses_DIM": true,
+    "has_three_tags": true,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 23127,
+    "name": "Luxreal 获客｜落地页频道每周访客数（新访客）",
+    "query_sha256": "2d39793abf95959324f5c281a5c108ba78b1c8a8605512732166274dc10f5a58",
+    "uses_DIM": true,
+    "has_three_tags": true,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 23128,
+    "name": "Luxreal 获客｜落地页频道访客数、注册数与注册率（新访客）",
+    "query_sha256": "89bf557b1ce9deb24ed30d1faeeb469ec72559d563ece83fd9c7c8c5bf91c512",
+    "uses_DIM": true,
+    "has_three_tags": true,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 23129,
+    "name": "Luxreal 获客｜落地页每日访客数、注册数与注册率（新访客）",
+    "query_sha256": "4ac51d127c5e2c9373e76236c8068d3f2c695e954f16dc28562070c1defdae9d",
+    "uses_DIM": true,
+    "has_three_tags": true,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 23131,
+    "name": "Luxreal 获客｜数据时间与覆盖（全访客）",
+    "query_sha256": "bd30961ea0e1dc1e36d44ec51131dfe66f84df226fce1d4f23991193fd109ce6",
+    "uses_DIM": true,
+    "has_three_tags": true,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 23135,
+    "name": "Luxreal 获客｜每日访客数、注册数与注册率（全访客）",
+    "query_sha256": "46f6a6f080e064f81eec856e72be75715a687ee1dfd3c4e0847c992bc8e4e8cf",
+    "uses_DIM": true,
+    "has_three_tags": true,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 23136,
+    "name": "Luxreal 获客｜每周访客数、注册数与注册率（全访客）",
+    "query_sha256": "dee0afefdb189debd27af605645b22e453c5c37294ba515973249bac266c5275",
+    "uses_DIM": true,
+    "has_three_tags": true,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 23137,
+    "name": "Luxreal 获客｜首次访问来源占比（全访客）",
+    "query_sha256": "e2978c1e17558211b2b73707a0f701d2cbdb19e6f8024813d46c41156580a362",
+    "uses_DIM": true,
+    "has_three_tags": true,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 23138,
+    "name": "Luxreal 获客｜首次访问来源每周注册率（全访客）",
+    "query_sha256": "4b0211d86132bb15b4b167478a914f3924098a7ee9b912bab4a0b67bd7c1f108",
+    "uses_DIM": true,
+    "has_three_tags": true,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 23139,
+    "name": "Luxreal 获客｜落地页频道每周访客数（全访客）",
+    "query_sha256": "923f3c7f97c0cc4956f9d960df4473a9826395510f22f29415f3ea479a046337",
+    "uses_DIM": true,
+    "has_three_tags": true,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 23140,
+    "name": "Luxreal 获客｜落地页频道访客数、注册数与注册率（全访客）",
+    "query_sha256": "7729c69bf169b958d8564c4f7ffadca95da792fb4f088aeb9608141b4b1b74d0",
+    "uses_DIM": true,
+    "has_three_tags": true,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 23141,
+    "name": "Luxreal 获客｜落地页每日访客数、注册数与注册率（全访客）",
+    "query_sha256": "4a025cc6d21dbb7de5b41df20e30c2bd49f9c90694cf51554206797c26f37e1a",
+    "uses_DIM": true,
+    "has_three_tags": true,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  },
+  {
+    "card_id": 23142,
+    "name": "Luxreal 获客｜注册用户每周转化与次周回访（全访客）",
+    "query_sha256": "6329b0a40344eb098e8d4c9888b9b8164f23b696b83d7a1719e7b7647e6cb7a3",
+    "uses_DIM": true,
+    "has_three_tags": true,
+    "has_old_pay_amt_filter": false,
+    "has_SUCCESS_only": false
+  }
+]

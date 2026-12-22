@@ -1,0 +1,14 @@
+{
+  "columns": [
+    "common_eligible_users",
+    "extra_internal_users",
+    "co_creation_users"
+  ],
+  "rows": [
+    [
+      77608,
+      0,
+      2
+    ]
+  ]
+}

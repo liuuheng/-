@@ -1,0 +1,12 @@
+6.1 订单
+deleted = false
+and status = 'Success'
+and biz_line = 'LUX_REAL'
+
+6.2 订单维度开票信息
+deleted = false
+and order_source = 2
+and app_type_id = 11
+
+6.3 开票工单
+deleted = false

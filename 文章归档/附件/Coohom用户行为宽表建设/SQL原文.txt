@@ -1,0 +1,805 @@
+【01 进入主站模型库】
+select
+ ,'进入主站模型库' as metric_name
+ ,cast(userid as bigint) as user_id
+ ,'主站' as metric_catalog
+ ,referer as referer
+ ,qhdi as qhdi
+ ,utmchannel as utm_channel
+ ,utmsource as utm_source
+ ,utmmedium as utm_medium
+ ,utmcampaign as utm_campaign
+ ,utmcontent as utm_content
+ ,utmterm as utm_term
+ from kdw_log.dwd_log_coohomvisitor
+ where ds = '${bdp.system.bizdate}'
+ and userid is not null
+ and uri in ('/3d-models','/in/3d-models')
+
+【02 进入主站3D建模】
+select
+ ,'进入主站3D建模' as metric_name
+ ,cast(userid as bigint) as user_id
+ ,'主站' as metric_catalog
+ ,referer as referer
+ ,qhdi as qhdi
+ ,utmchannel as utm_channel
+ ,utmsource as utm_source
+ ,utmmedium as utm_medium
+ ,utmcampaign as utm_campaign
+ ,utmcontent as utm_content
+ ,utmterm as utm_term
+ from kdw_log.dwd_log_coohomvisitor
+ where ds = '${bdp.system.bizdate}'
+ and userid is not null
+ and uri = '/case/3d-modeling'
+
+【03 进入主站帮助中心】
+select
+ ,'进入主站帮助中心' as metric_name
+ ,cast(userid as bigint) as user_id
+ ,'主站' as metric_catalog
+ ,referer as referer
+ ,qhdi as qhdi
+ ,utmchannel as utm_channel
+ ,utmsource as utm_source
+ ,utmmedium as utm_medium
+ ,utmcampaign as utm_campaign
+ ,utmcontent as utm_content
+ ,utmterm as utm_term
+ from kdw_log.dwd_log_coohomvisitor
+ where ds = '${bdp.system.bizdate}'
+ and userid is not null
+ and uri like '%/helpcenter'
+
+【04 主站设计方案筛选方案】
+select
+ ,'主站设计方案筛选方案' as metric_name
+ ,cast(userid as bigint) as user_id
+ ,'主站' as metric_catalog
+ ,_qhdi as qhdi
+ ,null as utm_channel
+ ,_utmsource as utm_source
+ ,_utmmedium as utm_medium
+ ,_utmcampaign as utm_campaign
+ ,_utmcontent as utm_content
+ from kdw_log.dwd_log_coohomideas
+ where ds = '${bdp.system.bizdate}'
+ and operation='使用筛选标签'
+
+【05 主站设计方案访问列表】
+select
+ ,'主站设计方案访问列表' as metric_name
+ ,cast(userid as bigint) as user_id
+ ,'主站' as metric_catalog
+ ,_qhdi as qhdi
+ ,_utmsource as utm_source
+ ,_utmmedium as utm_medium
+ ,_utmcampaign as utm_campaign
+ ,_utmcontent as utm_content
+ from kdw_log.dwd_log_coohomideas
+ where ds = '${bdp.system.bizdate}'
+ and operation='访问列表'
+
+【06 进入主站教学视频】
+select
+ ,'进入主站教学视频' as metric_name
+ ,cast(userid as bigint) as user_id
+ ,'主站' as metric_catalog
+ ,referer as referer
+ ,qhdi as qhdi
+ ,utmchannel as utm_channel
+ ,utmsource as utm_source
+ ,utmmedium as utm_medium
+ ,utmcampaign as utm_campaign
+ ,utmcontent as utm_content
+ ,utmterm as utm_term
+ from kdw_log.dwd_log_coohomvisitor
+ where ds = '${bdp.system.bizdate}'
+ and userid is not null
+ and uri in ('/learn','/in/learn')
+
+【07 创建空户型】
+select
+ ,'创建空户型' as metric_name
+ ,cast(userid as bigint) as user_id
+ ,'工作台' as metric_catalog
+ ,qhdi as qhdi
+ ,_utmsource as utm_source
+ ,_utmmedium as utm_medium
+ ,_utmcampaign as utm_campaign
+ ,_utmcontent as utm_content
+ ,version as version
+ FROM kdw_log.dwd_log_newcoohomcreate3dproject
+ WHERE ds = '${bdp.system.bizdate}'
+ AND action='createProject'
+ AND createProjectWay='basic'
+
+【08 项目卡片复制】
+select
+ ,'项目卡片复制' as metric_name
+ ,cast(userid as bigint) as user_id
+ ,'工作台' as metric_catalog
+ ,_qhdi as qhdi
+ ,_utmsource as utm_source
+ ,_utmmedium as utm_medium
+ ,_utmcampaign as utm_campaign
+ ,_utmcontent as utm_content
+ FROM kdw_log.dwd_log_projectcard_operation
+ WHERE ds = '${bdp.system.bizdate}'
+ AND _globaldomain = 'coohom'
+
+【09 进入工作台】
+select
+ ,'进入工作台' as metric_name
+ ,cast(userid as bigint) as user_id
+ ,'工作台' as metric_catalog
+ ,referer as referer
+ ,qhdi as qhdi
+ ,utmchannel as utm_channel
+ ,utmsource as utm_source
+ ,utmmedium as utm_medium
+ ,utmcampaign as utm_campaign
+ ,utmcontent as utm_content
+ ,utmterm as utm_term
+ FROM kdw_log.dwd_log_coohomvisitor
+ WHERE ds = '${bdp.system.bizdate}'
+ AND `uri`='/pub/saas/workbench'
+
+【10 工作台家居设计方案使用方案】
+select
+ ,cast(designid as bigint) as design_id
+ ,'工作台家居设计方案使用方案' as metric_name
+ ,cast(userid as bigint) as user_id
+ ,'工作台' as metric_catalog
+ ,qhdi as qhdi
+ ,_utmsource as utm_source
+ ,_utmmedium as utm_medium
+ ,_utmcampaign as utm_campaign
+ ,_utmcontent as utm_content
+ ,version as version
+ FROM kdw_log.dwd_log_coohom_workspace_hometemplates
+ WHERE ds = '${bdp.system.bizdate}'
+ AND _globaldomain = 'coohom'
+ AND action='useProject'
+
+【11 工作台首页任务模块】
+select
+ ,'工作台首页任务模块' as metric_name
+ ,cast(userid as bigint) as user_id
+ ,'新手任务' as metric_catalog
+ ,qhdi as qhdi
+ ,_utmsource as utm_source
+ ,_utmmedium as utm_medium
+ ,_utmcampaign as utm_campaign
+ ,_utmcontent as utm_content
+ ,actiontype as task_action_type
+ ,viewtype as task_view_type
+ ,step as task_step
+ FROM kdw_log.dwd_log_coohom_homepage_getstartedchecklist
+ WHERE ds = '${bdp.system.bizdate}'
+
+【12 点击支付】
+select
+ ,'点击支付' as metric_name
+ ,cast(userid as bigint) as user_id
+ ,'支付' as metric_catalog
+ ,qhdi as qhdi
+ ,utmchannel as utm_channel
+ ,utmsource as utm_source
+ ,utmmedium as utm_medium
+ ,utmcampaign as utm_campaign
+ ,_utmcontent as utm_content
+ ,version as version
+ ,scene as scene
+ ,country as country
+ ,paysource as pay_source
+ ,type as type
+ ,mode as mode
+ ,interval as interval
+ ,skuid as sku_id
+ ,openposition as open_position
+ ,ua as ua
+ ,quickpay as is_quick_pay
+ FROM kdw_log.dwd_log_coohom_payment_intenttopay
+ WHERE ds = '${bdp.system.bizdate}'
+
+【13 支付弹窗操作】
+select
+ ,'支付弹窗操作' as metric_name
+ ,cast(userid as bigint) as user_id
+ ,'支付' as metric_catalog
+ ,_qhdi as qhdi
+ ,_utmsource as utm_source
+ ,_utmmedium as utm_medium
+ ,_utmcampaign as utm_campaign
+ ,_utmcontent as utm_content
+ ,action as action_type
+ ,paymethod as pay_source
+ ,_ua as ua
+ ,durationofstay as duration_of_stay
+ ,productName as product_name
+ FROM kdw_log.dwd_log_coohom_payment_click
+ WHERE ds = '${bdp.system.bizdate}'
+
+【14 进入支付页面】
+select
+ ,'进入支付页面' as metric_name
+ ,cast(userid as bigint) as user_id
+ ,'支付' as metric_catalog
+ ,qhdi as qhdi
+ ,_utmsource as utm_source
+ ,_utmmedium as utm_medium
+ ,_utmcampaign as utm_campaign
+ ,_utmcontent as utm_content
+ ,openposition as open_position
+ ,ua as ua
+ ,uri as uri
+ FROM kdw_log.dwd_log_coohomenterpayment
+ WHERE ds = '${bdp.system.bizdate}'
+
+【15 打开支付弹窗】
+select
+ ,'打开支付弹窗' as metric_name
+ ,cast(userid as bigint) as user_id
+ ,'支付' as metric_catalog
+ ,referer as referer
+ ,qhdi as qhdi
+ ,_utmsource as utm_source
+ ,_utmmedium as utm_medium
+ ,_utmcampaign as utm_campaign
+ ,_utmcontent as utm_content
+ ,version as version
+ ,scene as scene
+ ,country as country
+ ,type as type
+ ,mode as mode
+ ,interval as interval
+ ,openposition as open_position
+ ,_ua as ua
+ ,url as uri
+ ,openModalTime as open_modal_time
+ ,planType as plan_type
+ ,couponType as coupon_type
+ ,renderType as render_type
+ FROM kdw_log.dwd_log_coohom_paymentmodal_opened
+ WHERE ds = '${bdp.system.bizdate}'
+
+【16 画户型（门窗等）】
+select
+ ,cast(designId as bigint) as design_id
+ ,'画户型（门窗等）' as metric_name
+ ,cast(userid as bigint) as user_id
+ ,'户型' as metric_catalog
+ ,qhdi as qhdi
+ ,_utmsource as utm_source
+ ,_utmmedium as utm_medium
+ ,_utmcampaign as utm_campaign
+ ,_utmcontent as utm_content
+ ,toolName as version
+ ,action as action_type
+ ,_ua as ua
+ ,addClick as component_type
+ FROM kdw_log.dwd_log_bimaddhousetype
+ WHERE ds = '${bdp.system.bizdate}'
+ AND _globalDomain = 'coohom'
+
+【17 工具内导入户型】
+select
+ ,cast(designId as bigint) as design_id
+ ,'工具内导入户型' as metric_name
+ ,cast(userid as bigint) as user_id
+ ,'户型' as metric_catalog
+ ,_qhdi as qhdi
+ ,_utmsource as utm_source
+ ,_utmmedium as utm_medium
+ ,_utmcampaign as utm_campaign
+ ,_utmcontent as utm_content
+ ,toolName as version
+ ,message as action_type
+ ,_ua as ua
+ ,position as position
+ ,status as status
+ FROM kdw_log.dwd_log_bimexportdrawing
+ WHERE ds = '${bdp.system.bizdate}'
+ AND _globalDomain = 'coohom'
+ AND message in ('onConfirm')
+
+【18 进入户型工具】
+select
+ ,cast(designId as bigint) as design_id
+ ,'进入户型工具' as metric_name
+ ,cast(userid as bigint) as user_id
+ ,'户型' as metric_catalog
+ ,_qhdi as qhdi
+ ,_utmsource as utm_source
+ ,_utmmedium as utm_medium
+ ,_utmcampaign as utm_campaign
+ ,_utmcontent as utm_content
+ ,toolName as version
+ ,_ua as ua
+ FROM kdw_log.dwd_log_enterfloorplan
+ WHERE ds = '${bdp.system.bizdate}'
+ AND _globalDomain = 'coohom'
+
+【19 户型使用时长】
+select
+ ,cast(design_id as bigint) as design_id
+ ,'户型使用时长' as metric_name
+ ,cast(user_id as bigint) as user_id
+ ,'户型' as metric_catalog
+ FROM kdw_dw.dwd_flw_floorplan_use_record_i_d
+ WHERE ds = '${bdp.system.bizdate}'
+ AND vrc IN ('V0140R0201','V0150R0205')
+
+【20 进入施工图视图环境】
+select
+ ,cast(designid as bigint) as design_id
+ ,'进入施工图视图环境' as metric_name
+ ,cast(userid as bigint) as user_id
+ ,'施工图' as metric_catalog
+ ,_qhdi as qhdi
+ ,_utmsource as utm_source
+ ,_utmmedium as utm_medium
+ ,_utmcampaign as utm_campaign
+ ,_utmcontent as utm_content
+ ,toolName as version
+ ,_ua as ua
+ FROM kdw_log.dwd_log_entrydrawingview
+ WHERE ds = '${bdp.system.bizdate}'
+ AND _globaldomain = 'coohom'
+
+【21 施工图下载】
+select
+ ,cast(designid as bigint) as design_id
+ ,'施工图下载' as metric_name
+ ,cast(userid as bigint) as user_id
+ ,'施工图' as metric_catalog
+ ,_qhdi as qhdi
+ ,_utmsource as utm_source
+ ,_utmmedium as utm_medium
+ ,_utmcampaign as utm_campaign
+ ,_utmcontent as utm_content
+ ,_ua as ua
+ ,succeed as status
+ FROM kdw_log.dwd_log_constrmodelviewdownloadstatistics
+ WHERE ds = '${bdp.system.bizdate}'
+ AND `from` = 'Coohom'
+
+【22 进入户型图纸】
+select
+ ,cast(designid as bigint) as design_id
+ ,'进入户型图纸' as metric_name
+ ,cast(userid as bigint) as user_id
+ ,'施工图' as metric_catalog
+ ,_qhdi as qhdi
+ ,_utmsource as utm_source
+ ,_utmmedium as utm_medium
+ ,_utmcampaign as utm_campaign
+ ,_utmcontent as utm_content
+ ,toolName as version
+ ,_ua as ua
+ FROM kdw_log.dwd_log_clickcolorplan
+ WHERE ds = '${bdp.system.bizdate}'
+ AND _globaldomain = 'coohom'
+
+【23 渲染按钮点击】
+select
+ ,cast(designid as bigint) as design_id
+ ,'渲染按钮点击' as metric_name
+ ,cast(userid as bigint) as user_id
+ ,'渲染' as metric_catalog
+ ,qhdi as qhdi
+ ,_utmsource as utm_source
+ ,_utmmedium as utm_medium
+ ,_utmcampaign as utm_campaign
+ ,_utmcontent as utm_content
+ ,toolName as version
+ ,_ua as ua
+ ,resolution as resolution
+ ,image_type as image_type
+ FROM kdw_log.dwd_log_coohomrendering
+ WHERE ds = '${bdp.system.bizdate}'
+
+【24 进入渲染】
+select
+ ,cast(designid as bigint) as design_id
+ ,'进入渲染' as metric_name
+ ,cast(userid as bigint) as user_id
+ ,'渲染' as metric_catalog
+ ,_qhdi as qhdi
+ ,_utmsource as utm_source
+ ,_utmmedium as utm_medium
+ ,_utmcampaign as utm_campaign
+ ,_utmcontent as utm_content
+ ,toolName as version
+ ,_ua as ua
+ ,menu as render_entry_menu
+ FROM kdw_log.dwd_log_yunrender_entry
+ WHERE ds = '${bdp.system.bizdate}'
+ AND _globaldomain = 'coohom'
+
+【25 渲染进入图册】
+select
+ ,cast(designid as bigint) as design_id
+ ,'渲染进入图册' as metric_name
+ ,cast(userid as bigint) as user_id
+ ,'渲染' as metric_catalog
+ ,_qhdi as qhdi
+ ,_utmsource as utm_source
+ ,_utmmedium as utm_medium
+ ,_utmcampaign as utm_campaign
+ ,_utmcontent as utm_content
+ ,toolName as version
+ ,_ua as ua
+ FROM kdw_log.dwd_log_yunrender_gallery_entry
+ WHERE ds = '${bdp.system.bizdate}'
+ AND _globaldomain = 'coohom'
+
+【26 应用硬装素材】
+select 
+ cast(catId as bigint) as displaycat_id 
+ ,cast(brandGoodId as bigint) as brandgood_id
+ ,cast(designid as bigint) as design_id
+ ,source as library_type
+ ,'应用硬装素材' as metric_name
+ ,cast(userid as bigint) as user_id
+ ,'硬装' as metric_catalog
+ ,_qhdi as qhdi
+ ,_utmsource as utm_source
+ ,_utmmedium as utm_medium
+ ,_utmcampaign as utm_campaign
+ ,_utmcontent as utm_content
+ ,toolName as version
+ ,_ua as ua
+ FROM kdw_log.dwd_log_decoapplymaterial
+ WHERE ds = '${bdp.system.bizdate}'
+ AND _globalDomain='coohom'
+ AND type = 'material'
+
+【27 进入硬装】
+select
+ ,cast(designid as bigint) as design_id
+ ,'进入硬装' as metric_name
+ ,cast(userid as bigint) as user_id
+ ,'硬装' as metric_catalog
+ ,_qhdi as qhdi
+ ,_utmsource as utm_source
+ ,_utmmedium as utm_medium
+ ,_utmcampaign as utm_campaign
+ ,_utmcontent as utm_content
+ ,toolName as version
+ ,_ua as ua
+ FROM kdw_log.dwd_log_decoentry
+ WHERE ds = '${bdp.system.bizdate}'
+ AND _globalDomain='coohom'
+
+【28 硬装类目点击】
+select
+ ,cast(designid as bigint) as design_id
+ ,'硬装类目点击' as metric_name
+ ,cast(userid as bigint) as user_id
+ ,'硬装' as metric_catalog
+ ,_qhdi as qhdi
+ ,_utmsource as utm_source
+ ,_utmmedium as utm_medium
+ ,_utmcampaign as utm_campaign
+ ,_utmcontent as utm_content
+ ,toolName as version
+ ,scene as scene
+ ,_ua as ua
+ ,cast(catid as bigint) as decocat_id
+ ,catname as decocat_name
+ ,catlevel as decocat_level
+ ,type as root_decocat_type
+ FROM kdw_log.dwd_log_decoselectmaterialcategory
+ WHERE ds = '${bdp.system.bizdate}'
+ AND _globalDomain='coohom'
+
+【29 公库模型曝光】
+SELECT 
+ cast(displaycat_id as bigint)
+ ,cast(brandgood_id as bigint)
+ ,cast(design_id as bigint)
+ ,target_page_type
+ ,library_type
+ ,cast(model_topic_id as bigint)
+ ,lang as action_locale_name
+ ,'公库模型曝光' as metric_name 
+ ,cast(user_id as bigint) as user_id
+ ,'模型库' as metric_catalog
+ FROM kdw_dw.dwd_coohom_flw_model_exposure_i_d
+ where ds = '${bdp.system.bizdate}'
+
+【30 公库使用模型】
+SELECT 
+ CAST(categoryId AS BIGINT) as displaycat_id 
+ ,CAST(brandgoodid AS BIGINT) as brandgood_id
+ ,cast(designid as bigint) as design_id
+ ,targetPageType as target_page_type
+ ,libraryType as library_type
+ ,cast(modelTopicId as bigint) as model_topic_id
+ ,lang as action_locale_name
+ ,CASE 
+ WHEN message = 'collect' THEN '公库收藏模型' 
+ WHEN message = 'use' THEN '公库使用模型' 
+ END as metric_name
+ ,cast(userid as bigint) as user_id
+ ,'模型库' as metric_catalog
+ ,_qhdi as qhdi
+ ,_utmsource as utm_source
+ ,_utmmedium as utm_medium
+ ,_utmcampaign as utm_campaign
+ ,_utmcontent as utm_content
+ ,toolname as version
+ ,_ua as ua
+ FROM kdw_log.dwd_log_yuntumodellistclick 
+ WHERE ds = '${bdp.system.bizdate}' 
+ AND brandgoodid IS NOT NULL 
+ AND message in ('collect','use')
+ and _globalDomain='coohom'
+
+【31 公库收藏模型】
+SELECT 
+ CAST(categoryId AS BIGINT) as displaycat_id 
+ ,CAST(brandgoodid AS BIGINT) as brandgood_id
+ ,cast(designid as bigint) as design_id
+ ,targetPageType as target_page_type
+ ,libraryType as library_type
+ ,cast(modelTopicId as bigint) as model_topic_id
+ ,lang as action_locale_name
+ ,CASE 
+ WHEN message = 'collect' THEN '公库收藏模型' 
+ WHEN message = 'use' THEN '公库使用模型' 
+ END as metric_name
+ ,cast(userid as bigint) as user_id
+ ,'模型库' as metric_catalog
+ ,_qhdi as qhdi
+ ,_utmsource as utm_source
+ ,_utmmedium as utm_medium
+ ,_utmcampaign as utm_campaign
+ ,_utmcontent as utm_content
+ ,toolname as version
+ ,_ua as ua
+ FROM kdw_log.dwd_log_yuntumodellistclick 
+ WHERE ds = '${bdp.system.bizdate}' 
+ AND brandgoodid IS NOT NULL 
+ AND message in ('collect','use')
+ and _globalDomain='coohom'
+
+【32 公库模型拖入场景中】
+SELECT 
+ CAST(categoryId AS BIGINT) as displaycat_id 
+ ,CAST(brandgoodid AS BIGINT) as brandgood_id
+ ,cast(designid as bigint) as design_id
+ ,targetPageType as target_page_type
+ ,libraryType as library_type
+ ,lang as action_locale_name
+ ,'公库模型拖入场景中' as metric_name
+ ,cast(userid as bigint) as user_id
+ ,'模型库' as metric_catalog
+ ,_qhdi as qhdi
+ ,_utmsource as utm_source
+ ,_utmmedium as utm_medium
+ ,_utmcampaign as utm_campaign
+ ,_utmcontent as utm_content
+ ,_ua as ua
+ FROM kdw_log.dwd_log_yuntumodelafterdrag 
+ WHERE ds = '${bdp.system.bizdate}' 
+ AND brandgoodid IS NOT NULL 
+ and libraryType in ('ProductPublic')
+ and _globalDomain='coohom'
+ and targetPageType='productList'
+
+【33 最新推荐模型使用】
+SELECT 
+ CAST(categoryId AS BIGINT) as displaycat_id 
+ ,CAST(brandgoodid AS BIGINT) as brandgood_id
+ ,cast(designid as bigint) as design_id
+ ,targetPageType as target_page_type
+ ,libraryType as library_type
+ ,lang as action_locale_name
+ ,'最新推荐模型使用' as metric_name
+ ,cast(userid as bigint) as user_id
+ ,'模型库' as metric_catalog
+ ,_qhdi as qhdi
+ ,null as utm_channel
+ ,_utmsource as utm_source
+ ,_utmmedium as utm_medium
+ ,_utmcampaign as utm_campaign
+ ,_utmcontent as utm_content
+ ,_ua as ua
+ FROM kdw_log.dwd_log_yuntumodelafterdrag 
+ WHERE ds = '${bdp.system.bizdate}' 
+ AND brandgoodid IS NOT NULL 
+ and libraryType in ('ProductPublic')
+ and _globalDomain='coohom'
+ and targetPageType='newRecommend'
+
+【34 公库模型悬停】
+SELECT 
+ CAST(categoryId AS BIGINT) as displaycat_id 
+ ,CAST(brandgoodid AS BIGINT) as brandgood_id
+ ,cast(designid as bigint) as design_id
+ ,targetPageType as target_page_type
+ ,libraryType as library_type
+ ,cast(topicId as bigint) as model_topic_id
+ ,lang as action_locale_name
+ ,case 
+ when operation = 'hoverProductItem' then '公库模型悬停'
+ when operation = 'showDetail' then '公库模型展示详情'
+ when operation = 'clickCategory' then '公库一级展示类目点击'
+ when operation = 'clickSubCategory' then '公库二级展示类目点击'
+ when operation = 'clickCategoryTab' then '公库三级展示类目点击'
+ end as metric_name
+ ,cast(userid as bigint) as user_id
+ ,'模型库' as metric_catalog
+ ,_qhdi as qhdi
+ ,_utmsource as utm_source
+ ,_utmmedium as utm_medium
+ ,_utmcampaign as utm_campaign
+ ,_utmcontent as utm_content
+ ,_ua as ua
+ FROM kdw_log.dwd_log_yuntumodellistoperation 
+ WHERE ds = '${bdp.system.bizdate}' 
+ and operation in ('hoverProductItem')
+ and appid = 31
+
+【35 公库模型展示详情】
+SELECT 
+ CAST(categoryId AS BIGINT) as displaycat_id 
+ ,CAST(brandgoodid AS BIGINT) as brandgood_id
+ ,cast(designid as bigint) as design_id
+ ,targetPageType as target_page_type
+ ,libraryType as library_type
+ ,cast(topicId as bigint) as model_topic_id
+ ,lang as action_locale_name
+ ,case 
+ when operation = 'hoverProductItem' then '公库模型悬停'
+ when operation = 'showDetail' then '公库模型展示详情'
+ when operation = 'clickCategory' then '公库一级展示类目点击'
+ when operation = 'clickSubCategory' then '公库二级展示类目点击'
+ when operation = 'clickCategoryTab' then '公库三级展示类目点击'
+ end as metric_name
+ ,cast(userid as bigint) as user_id
+ ,'模型库' as metric_catalog
+ ,_qhdi as qhdi
+ ,_utmsource as utm_source
+ ,_utmmedium as utm_medium
+ ,_utmcampaign as utm_campaign
+ ,_utmcontent as utm_content
+ ,_ua as ua
+ FROM kdw_log.dwd_log_yuntumodellistoperation 
+ WHERE ds = '${bdp.system.bizdate}' 
+ and operation in ('showDetail')
+ and appid = 31
+
+【36 公库一级展示类目点击】
+SELECT 
+ CAST(categoryId AS BIGINT) as displaycat_id 
+ ,CAST(brandgoodid AS BIGINT) as brandgood_id
+ ,cast(designid as bigint) as design_id
+ ,targetPageType as target_page_type
+ ,libraryType as library_type
+ ,cast(topicId as bigint) as model_topic_id
+ ,lang as action_locale_name
+ ,case 
+ when operation = 'hoverProductItem' then '公库模型悬停'
+ when operation = 'showDetail' then '公库模型展示详情'
+ when operation = 'clickCategory' then '公库一级展示类目点击'
+ when operation = 'clickSubCategory' then '公库二级展示类目点击'
+ when operation = 'clickCategoryTab' then '公库三级展示类目点击'
+ end as metric_name
+ ,cast(userid as bigint) as user_id
+ ,'模型库' as metric_catalog
+ ,_qhdi as qhdi
+ ,_utmsource as utm_source
+ ,_utmmedium as utm_medium
+ ,_utmcampaign as utm_campaign
+ ,_utmcontent as utm_content
+ ,_ua as ua
+ FROM kdw_log.dwd_log_yuntumodellistoperation 
+ WHERE ds = '${bdp.system.bizdate}' 
+ and operation in ('clickCategory')
+ and appid = 31
+
+【37 公库二级展示类目点击】
+SELECT 
+ CAST(categoryId AS BIGINT) as displaycat_id 
+ ,CAST(brandgoodid AS BIGINT) as brandgood_id
+ ,cast(designid as bigint) as design_id
+ ,targetPageType as target_page_type
+ ,libraryType as library_type
+ ,cast(topicId as bigint) as model_topic_id
+ ,lang as action_locale_name
+ ,case 
+ when operation = 'hoverProductItem' then '公库模型悬停'
+ when operation = 'showDetail' then '公库模型展示详情'
+ when operation = 'clickCategory' then '公库一级展示类目点击'
+ when operation = 'clickSubCategory' then '公库二级展示类目点击'
+ when operation = 'clickCategoryTab' then '公库三级展示类目点击'
+ end as metric_name
+ ,cast(userid as bigint) as user_id
+ ,'模型库' as metric_catalog
+ ,_qhdi as qhdi
+ ,_utmsource as utm_source
+ ,_utmmedium as utm_medium
+ ,_utmcampaign as utm_campaign
+ ,_utmcontent as utm_content
+ ,_ua as ua
+ FROM kdw_log.dwd_log_yuntumodellistoperation 
+ WHERE ds = '${bdp.system.bizdate}' 
+ and operation in ('clickSubCategory')
+ and appid = 31
+
+【38 公库三级展示类目点击】
+SELECT 
+ CAST(categoryId AS BIGINT) as displaycat_id 
+ ,CAST(brandgoodid AS BIGINT) as brandgood_id
+ ,cast(designid as bigint) as design_id
+ ,targetPageType as target_page_type
+ ,libraryType as library_type
+ ,cast(topicId as bigint) as model_topic_id
+ ,lang as action_locale_name
+ ,case 
+ when operation = 'hoverProductItem' then '公库模型悬停'
+ when operation = 'showDetail' then '公库模型展示详情'
+ when operation = 'clickCategory' then '公库一级展示类目点击'
+ when operation = 'clickSubCategory' then '公库二级展示类目点击'
+ when operation = 'clickCategoryTab' then '公库三级展示类目点击'
+ end as metric_name
+ ,cast(userid as bigint) as user_id
+ ,'模型库' as metric_catalog
+ ,_qhdi as qhdi
+ ,_utmsource as utm_source
+ ,_utmmedium as utm_medium
+ ,_utmcampaign as utm_campaign
+ ,_utmcontent as utm_content
+ ,_ua as ua
+ FROM kdw_log.dwd_log_yuntumodellistoperation 
+ WHERE ds = '${bdp.system.bizdate}' 
+ and operation in ('clickCategoryTab')
+ and appid = 31
+
+【当周各个一级展示类目被当周新用户点击的次数】
+select displaycat_id,sum(metric_value) 
+from dwb_coohom_cntnt_1d_user_action_wide_table_i_d where ds >= trunc(to_date('${bdp.system.bizdate}','yyyyMMdd'),'week')
+and metric_name in ('一级展示类目点击次数')
+and library_type = 'public' --公库
+and is_current_week_new_user = 1
+group by displaycat_id
+
+【当周各个一级展示类目被当周新用户点击的用户数】
+select displaycat_id,count(distinct user_id) 
+from dwb_coohom_cntnt_1d_user_action_wide_table_i_d where ds >= trunc(to_date('${bdp.system.bizdate}','yyyyMMdd'),'week')
+and metric_name in ('一级展示类目点击次数')
+and library_type = 'public' --公库
+and is_current_week_new_user = 1
+group by displaycat_id
+
+【近一个月用户在公库搜索无结果的次数】
+select sum(metric_value)
+from dwb_coohom_cntnt_1d_user_action_wide_table_i_d where ds >= date_sub(date_format(to_date('${bdp.system.bizdate}','yyyyMMdd'),'yyyy-MM-dd'),30)
+and metric_name in ('公库搜索次数')
+and search_return_result = 'notData'
+
+
+【当周老用户通过主页3d-model进入模型库用户数】
+select count(distinct user_id) 
+from dwb_coohom_cntnt_1d_user_action_wide_table_i_d where ds >= trunc(to_date('${bdp.system.bizdate}','yyyyMMdd'),'week')
+and metric_name in ('主页访问模型库次数')
+and is_current_week_new_user = 0
+
+【当天在工具内访问模型库次数】
+select sum(metric_value)
+from dwb_coohom_cntnt_1d_user_action_wide_table_i_d where ds >= '${bdp.system.bizdate}'
+and metric_name in ('工具内访问模型库次数')
+and is_current_week_new_user = 1
+
+【近一周每天使用图搜模型的人数】
+select ds,count(distinct user_id)
+from dwb_coohom_cntnt_1d_user_action_wide_table_i_d where ds >= '${bdp.system.bizdate}'
+and metric_name in ('图搜模型次数')
+and library_type = 'public'
+group by ds
+;

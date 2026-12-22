@@ -1,0 +1,25 @@
+{
+  "columns": [
+    "支付状态编码",
+    "d0_first_orders",
+    "original_amount",
+    "net_amount",
+    "difference"
+  ],
+  "rows": [
+    [
+      "REFUNDED",
+      1,
+      35.0,
+      7.35,
+      27.65
+    ],
+    [
+      "SUCCESS",
+      131,
+      4886.0,
+      4886.0,
+      0.0
+    ]
+  ]
+}

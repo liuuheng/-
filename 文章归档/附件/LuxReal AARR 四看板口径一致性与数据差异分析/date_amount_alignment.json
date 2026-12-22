@@ -1,0 +1,148 @@
+[
+  {
+    "name": "commercial_d7_report_date_alignment",
+    "start": "2026-09-21",
+    "end": "2026-09-27",
+    "columns": [
+      "D7观察截止日期",
+      "注册用户数",
+      "D7首购用户数",
+      "D7首购率"
+    ],
+    "rows": [
+      [
+        "2026-09-21T00:00:00+08:00",
+        189,
+        16,
+        0.08465608465608465
+      ],
+      [
+        "2026-09-22T00:00:00+08:00",
+        179,
+        13,
+        0.07262569832402235
+      ],
+      [
+        "2026-09-23T00:00:00+08:00",
+        164,
+        16,
+        0.0975609756097561
+      ],
+      [
+        "2026-09-24T00:00:00+08:00",
+        116,
+        8,
+        0.06896551724137931
+      ],
+      [
+        "2026-09-25T00:00:00+08:00",
+        111,
+        14,
+        0.12612612612612611
+      ],
+      [
+        "2026-09-26T00:00:00+08:00",
+        105,
+        7,
+        0.06666666666666667
+      ],
+      [
+        "2026-09-27T00:00:00+08:00",
+        67,
+        3,
+        0.04477611940298507
+      ]
+    ]
+  },
+  {
+    "name": "commercial_d7_report_date_alignment",
+    "start": "2026-09-27",
+    "end": "2026-10-03",
+    "columns": [
+      "D7观察截止日期",
+      "注册用户数",
+      "D7首购用户数",
+      "D7首购率"
+    ],
+    "rows": [
+      [
+        "2026-09-27T00:00:00+08:00",
+        67,
+        3,
+        0.04477611940298507
+      ],
+      [
+        "2026-09-28T00:00:00+08:00",
+        108,
+        10,
+        0.09259259259259259
+      ],
+      [
+        "2026-09-29T00:00:00+08:00",
+        130,
+        5,
+        0.038461538461538464
+      ],
+      [
+        "2026-09-30T00:00:00+08:00",
+        209,
+        12,
+        0.05741626794258373
+      ],
+      [
+        "2026-10-01T00:00:00+08:00",
+        100,
+        11,
+        0.11
+      ],
+      [
+        "2026-10-02T00:00:00+08:00",
+        106,
+        13,
+        0.12264150943396226
+      ],
+      [
+        "2026-10-03T00:00:00+08:00",
+        290,
+        9,
+        0.03103448275862069
+      ]
+    ]
+  },
+  {
+    "name": "payment_difference_order_classification",
+    "query": "select status,\n    count(distinct case when pay_amt>0 then order_id end) as positive_original_amount_orders\n    ,count(distinct case when status='SUCCESS' and real_amt>0 then order_id end) as valid_orders\n    ,count(distinct case when status='SUCCESS' and pay_amt>0 and coalesce(real_amt,0)<=0 then order_id end) as success_zero_net_orders\nfrom hive_prod.kdw_dw.dwd_luxreal_trd_toc_order_s_d\nwhere ds='20261010' and user_id>0 and user_id<>141 and success_time<'2026-10-11'\n    and status in ('SUCCESS','REFUNDED')\ngroup by status;",
+    "columns": [
+      "status",
+      "positive_original_amount_orders",
+      "valid_orders",
+      "success_zero_net_orders"
+    ],
+    "rows": [
+      [
+        "SUCCESS",
+        8577,
+        8569,
+        8
+      ],
+      [
+        "REFUNDED",
+        51,
+        0,
+        0
+      ]
+    ]
+  },
+  {
+    "name": "commercial_d0_first_payment_amount",
+    "query": "with commercial as (\n-- 一行一个注册用户；先判全生命周期首单，再输出D0/D7/D30及观察截止日；归因使用首次访问。\nwith excluded_users as\n    (select user_id\n     from hive_prod.kdw_ods.ods_finebi_tag_is_luxreal_internal_s_d\n     where ds = date_format(date_sub(current_date, interval 1 day), '%Y%m%d')\n     union select user_id\n     from hive_prod.kdw_dw.dws_usr_tag_user_info_s_d\n     where ds = date_format(date_sub(current_date, interval 1 day), '%Y%m%d')\n         and is_qunhemail = true\n     union select user_id\n     from hive_prod.kdw_ods.ods_usertag_user_tag_relation_s_d\n     where ds = date_format(date_sub(current_date, interval 1 day), '%Y%m%d')\n         and tag_id = 141)\n   , register_ranked as\n    (select r.user_id as user_id\n          , r.register_time as register_time\n          , coalesce(nullif(trim(q.first_visit_utm_source), ''), '未知') as register_source\n          , coalesce(nullif(trim(q.first_visit_utm_medium), ''), '未知') as register_medium\n          , r.host as register_host\n          , coalesce(q.first_visit_traffic_type, '未知') as register_traffic_type\n          , row_number() over (partition by r.user_id\n                               order by r.register_time asc, r.ds asc) as register_row_number\n     from hive_prod.kdw_dw.dwd_luxreal_flw_register_s_d r\n     left join hive_prod.kdw_dw.dim_luxreal_usr_qhdi_s_d q on r.qhdi = q.qhdi\n     and q.ds = r.ds\n     left join excluded_users excluded on r.user_id = excluded.user_id\n     where r.ds = date_format(date_sub(current_date, interval 1 day), '%Y%m%d')\n         and excluded.user_id is null\n         and r.user_id > 0\n         and r.register_time is not null)\n   , first_register as\n    (select user_id\n          , register_time\n          , register_source\n          , register_medium\n          , register_host\n          , register_traffic_type\n     from register_ranked\n     where register_row_number = 1)\n   , valid_payment_ranked as\n    (select ds\n          , order_id\n          , user_id\n          , real_amt / 100.0 as real_fee\n          , coalesce(nullif(trim(reason), ''), nullif(trim(product_item_name), ''), '未知商品') as product_name\n          , case\n                when lower(coalesce(nullif(trim(reason), ''), nullif(trim(product_item_name), ''), '未知商品')) like '%creditpackage%' then '积分包'\n                when lower(coalesce(nullif(trim(reason), ''), nullif(trim(product_item_name), ''), '未知商品')) like '%monthlyplan%' then '连续包月'\n                when lower(coalesce(nullif(trim(reason), ''), nullif(trim(product_item_name), ''), '未知商品')) like '%annual%'\n                     or lower(coalesce(nullif(trim(reason), ''), nullif(trim(product_item_name), ''), '未知商品')) like '%yearly%' then '年卡'\n                else '其他/待识别'\n            end as product_type\n          , success_time\n          , pay_type\n          , trade_type\n          , row_number() over (partition by user_id\n                               order by success_time asc, order_id asc) as payment_row_number\n     from hive_prod.kdw_dw.dwd_luxreal_trd_toc_order_s_d\n     where ds = date_format(date_sub(current_date, interval 1 day), '%Y%m%d')\n         and status = 'SUCCESS'\n         and real_amt > 0\n         and success_time is not null)\nselect date(r.register_time) as `注册日期`\n     , date(date_trunc('week', r.register_time)) as `注册周`\n     , str_to_date(date_format(date_sub(current_date, interval 1 day), '%Y%m%d'), '%Y%m%d') as ds_time\n     , r.user_id as `注册用户id`\n     , r.register_source as `首次访问来源`\n     , r.register_medium as `首次访问媒介`\n     , coalesce(p.product_name, '未首购') as `商品名称`\n     , case p.pay_type\n           when 1 then '微信'\n           when 2 then '支付宝'\n           when 8 then '通联支付'\n           else '未首购/未知'\n       end as `支付渠道`\n     , case p.trade_type\n           when 'PURCHASE' then '购买'\n           when 'SUBSCRIPTION' then '订阅'\n           else '未首购/未知'\n       end as `交易类型`\n     , case\n           when p.success_time >= r.register_time\n                and date(p.success_time) = date(r.register_time) then r.user_id\n       end as `d0首购用户id`\n     , case\n           when p.success_time >= r.register_time\n                and date(p.success_time) = date(r.register_time) then p.real_fee\n           else 0\n       end as `d0首购金额`\n     , case\n           when p.success_time >= r.register_time\n                and datediff(date(p.success_time), date(r.register_time)) between 0 and 6 then r.user_id\n       end as `d7首购用户id`\n     , case\n           when p.success_time >= r.register_time\n                and datediff(date(p.success_time), date(r.register_time)) between 0 and 29 then r.user_id\n       end as `d30首购用户id`\n     , case\n           when p.success_time >= r.register_time\n                and date(p.success_time) <= date_add(date(date_trunc('week', r.register_time)), interval 6 day) then r.user_id\n       end as `周末首购用户id`\n     , case\n           when date_add(date(r.register_time), interval 6 day) <= date_sub(current_date, interval 1 day) then 1\n           else 0\n       end as `d7日成熟`\n     , case\n           when date_add(date(r.register_time), interval 29 day) <= date_sub(current_date, interval 1 day) then 1\n           else 0\n       end as `d30日成熟`\n     , case\n           when date_add(date(date_trunc('week', r.register_time)), interval 12 day) <= date_sub(current_date, interval 1 day) then 1\n           else 0\n       end as `d7周成熟`\n     , case\n           when date_add(date(date_trunc('week', r.register_time)), interval 35 day) <= date_sub(current_date, interval 1 day) then 1\n           else 0\n       end as `d30周成熟`\n     , case\n           when date_add(date(date_trunc('week', r.register_time)), interval 6 day) <= date_sub(current_date, interval 1 day) then 1\n           else 0\n       end as `周已结束`\n     , date_add(date(r.register_time), interval 6 day) as `d7观察截止日期`\n     , case\n           when date_add(date(date_trunc('week', date_add(date(r.register_time), interval 6 day))), interval 6 day) <= date_sub(current_date, interval 1 day) then 1\n           else 0\n       end as `d7报告周已结束`\n     , date_add(date(r.register_time), interval 29 day) as `d30观察截止日期`\n     , case\n           when date_add(date(date_trunc('week', date_add(date(r.register_time), interval 29 day))), interval 6 day) <= date_sub(current_date, interval 1 day) then 1\n           else 0\n       end as `d30报告周已结束`\nfrom first_register r\nleft join valid_payment_ranked p on r.user_id = p.user_id\nand p.payment_row_number = 1\nwhere date(r.register_time) <= date_sub(current_date, interval 1 day)\n) select sum(`d0首购金额`) as d0_first_payment_net_amount from commercial where `注册日期`>='2026-09-21' and `注册日期`<'2026-09-28';",
+    "columns": [
+      "d0_first_payment_net_amount"
+    ],
+    "rows": [
+      [
+        1820.0
+      ]
+    ]
+  }
+]
