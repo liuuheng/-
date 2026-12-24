@@ -1,0 +1,157 @@
+{
+  "title": "路线图编辑器",
+  "timeline": {
+    "startDate": "2025-07-01 00:00:00",
+    "endDate": "2025-12-29 00:00:00",
+    "displayOption": "WEEK"
+  },
+  "lanes": [
+    {
+      "title": "Coohom",
+      "color": {
+        "lane": "#f6c342",
+        "bar": "#fadb8e",
+        "text": "#594300",
+        "count": 1
+      },
+      "bars": [
+        {
+          "title": "完成Activation的宽表建设并调整看板",
+          "description": "这是第一个横条",
+          "startDate": "2025-08-15 10:13:04",
+          "duration": 8.049504950495049,
+          "rowIndex": 0,
+          "id": "c4f83dbe-ef2c-41fb-8b42-61d9a1a44cf9",
+          "pageLink": {}
+        },
+        {
+          "rowIndex": 1,
+          "startDate": "2025-10-10 18:46:20",
+          "id": "26f77d32-db02-48d3-9739-33fd6f19b0a0",
+          "title": "完成Acquisition、Retention的宽表建设并调整看板",
+          "description": "",
+          "duration": 5.772277227722772,
+          "pageLink": {}
+        },
+        {
+          "rowIndex": 3,
+          "startDate": "2025-12-09 14:15:26",
+          "id": "ee164974-faee-48df-bd19-97bbbfcf4660",
+          "title": "上架Dataportal，metabase",
+          "description": "",
+          "duration": 3.762376237623762,
+          "pageLink": {}
+        },
+        {
+          "rowIndex": 4,
+          "startDate": "2025-06-30 01:39:48",
+          "id": "0b108220-5acb-4004-8227-bbf86261b8e0",
+          "title": "持续支持书航需求",
+          "description": "",
+          "duration": 26.980198019801982,
+          "pageLink": {}
+        },
+        {
+          "rowIndex": 5,
+          "startDate": "2025-08-15 10:13:04",
+          "id": "2bb5b134-20e9-477c-8de9-2d82f2eb48f8",
+          "title": "优化Coohom重保人群数据链路",
+          "description": "",
+          "duration": 6.762376237623762,
+          "pageLink": {}
+        },
+        {
+          "rowIndex": 6,
+          "startDate": "2025-10-01 22:05:56",
+          "id": "28228569-3491-48d7-a81a-e0aa4516c813",
+          "title": "配合算法同学产出算法数据集",
+          "description": "",
+          "duration": 13.574257425742575,
+          "pageLink": {}
+        },
+        {
+          "rowIndex": 2,
+          "startDate": "2025-11-20 02:51:05",
+          "id": "c42ed3f3-82ed-49c8-9f64-1ef8404fa11f",
+          "title": "调整小站看板",
+          "description": "",
+          "duration": 2.792079207920792,
+          "pageLink": {}
+        }
+      ]
+    },
+    {
+      "title": "商品域、交易域建设",
+      "color": {
+        "lane": "#3b7fc4",
+        "bar": "#6c9fd3",
+        "text": "#ffffff",
+        "count": 1
+      },
+      "bars": [
+        {
+          "title": "核豆数据体系建设",
+          "description": "这是第三栏。",
+          "startDate": "2025-06-30 01:39:48",
+          "duration": 5.702970297029703,
+          "rowIndex": 0,
+          "id": "0b4f9106-50c5-452d-92f6-8f5bd2107a04",
+          "pageLink": {}
+        },
+        {
+          "rowIndex": 1,
+          "startDate": "2025-06-30 01:39:48",
+          "id": "b6b1884a-38dd-4159-8142-d28a04a988ea",
+          "title": "持续支持商品域、C端交易域的BI需求",
+          "description": "",
+          "duration": 26.97029702970297,
+          "pageLink": {}
+        }
+      ]
+    },
+    {
+      "title": "数据治理与运维",
+      "color": {
+        "lane": "#d04437",
+        "bar": "#dc7369",
+        "text": "#ffffff",
+        "count": 1
+      },
+      "bars": [
+        {
+          "rowIndex": 0,
+          "startDate": "2025-06-30 01:39:48",
+          "id": "4133f854-fec8-453b-9023-1e72504e901f",
+          "title": "完成历史任务迁移与重命名",
+          "description": "",
+          "duration": 11.029702970297029,
+          "pageLink": {}
+        },
+        {
+          "rowIndex": 1,
+          "startDate": "2025-09-15 06:10:41",
+          "id": "b9b0f69b-a1b2-4b49-b098-ec459f8aa783",
+          "title": "完成问题模型的优化",
+          "description": "",
+          "duration": 15.950495049504951,
+          "pageLink": {}
+        },
+        {
+          "rowIndex": 2,
+          "startDate": "2025-06-30 01:39:48",
+          "id": "758195e9-8c56-468c-885a-18e33f938aa7",
+          "title": "完成运维工作，保证数据基线",
+          "description": "",
+          "duration": 26.980198019801982,
+          "pageLink": {}
+        }
+      ]
+    }
+  ],
+  "markers": [
+    {
+      "title": "标记 1",
+      "markerDate": "2025-08-15 00:00:00"
+    }
+  ]
+}
